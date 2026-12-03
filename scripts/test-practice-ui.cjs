@@ -59,4 +59,4 @@ async function main() {
   assert.deepEqual(history,[2,1,1,1,1,1]);
   console.log('PASS native kernel fixed-state continuation, varied opponent gating, two-day history, Hush Q/E rep events, persistent bookmark and mixed saved routine');win.destroy();
 }
-main().then(()=>{server.close();app.exit(0)},e=>{console.error(e);server.close();app.e
+main().then(()=>{server.close();app.exit(0)},e=>{console.error(e);server.close();app.exit(1)});
