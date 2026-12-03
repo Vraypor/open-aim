@@ -12,6 +12,14 @@ export function createHookahMarkers(scene) {
   swarm.rotation.x=-Math.PI/2;
   const ally=mesh(new OctahedronGeometry(.14),0x42f1c5);
   const flash=mesh(new OctahedronGeometry(.23),0xfff1a6);
+  const landing=mesh(new RingGeometry(.9,1.05,40),0x42f1ef);
+  landing.rotation.x=-Math.PI/2;
+  const anchor=mesh(new OctahedronGeometry(.25),0xf556ae);
+  const beacon=mesh(new OctahedronGeometry(.21),0xaaa4ff);
+  function point(mesh,p,height){
+    mesh.visible=!!p;
+    if(p)mesh.position.set(p.x,p.y+height,p.z);
+  }
   scene.add(group);
   function mark(marker, actor, height) {
     marker.visible=!!actor?.alive;
@@ -20,8 +28,11 @@ export function createHookahMarkers(scene) {
   return {
     update(snapshot) {
       const h=snapshot.hookah;
+      point(landing,h.landing,.15);
+      point(anchor,h.wire&&h.device,1.35);
+      point(beacon,h.marker,.35);
       mark(ally,snapshot.actors.find(a=>a.templateId==='trader'),2.22);
-      mark(flash,h.blinded&&snapshot.actors.find(a=>a.templateId==='killjoy'),2.18);
+      mark(flash,h.blinded&&snapshot.actors.find(a=>a.templateId===(h.vault?'guard':'killjoy')),2.18);
       swarm.visible=h.hazard;
       if(h.hazard){
         const p=h.hazardPosition;swarm.position.set(p.x,p.y+.12,p.z);

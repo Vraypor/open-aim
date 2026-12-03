@@ -21,10 +21,23 @@ export function createHookahHud() {
       if(!result)lastResult=null;
       else if(lastResult!==result.rep){
         lastResult=result.rep;
-        window.dispatchEvent(new CustomEvent('aim-hookah-result',{detail:{...result,shareCode:HOOKAH_CODE}}));
+        window.dispatchEvent(new CustomEvent(view.vault?'aim-vault-result':'aim-hookah-result',{detail:view.vault?result:{...result,shareCode:HOOKAH_CODE}}));
       }
-      const sig=[view.cue,view.progress,view.garden,view.flash,view.pull,view.flow,view.hazard,result?.rep].join('|');
+      const sig=[view.distance,view.title,view.wire,view.shield,view.orb,view.screen,view.cue,view.progress,view.garden,view.flash,view.pull,view.flow,view.hazard,result?.rep].join('|');
       if(signature===sig)return;signature=sig;
+      if(view.vault){
+        root.setAttribute('aria-label','Entry checkpoint');
+        cue.textContent=result?(result.success?'100 / 100 · Trade covered':'0 / 100 · Retry the entry'):view.title;
+        status.textContent=result?result.reason:view.instruction+' '+view.cue;
+        keys.textContent=result?'Q Retry same setup · X Finish':[
+          'Modeled controls: '+view.controls,view.wire?'F Clear wire':view.hazard?'Swarm active':null,
+          view.shield?'Shield ready':null,view.screen?'Screen active':null,view.orb?'Soul orb ready':null,
+          'Landing '+view.distance+' m','Follower '+view.progress+'%'
+        ].filter(Boolean).join('  |  ');
+        root.style.borderColor=result&&!result.success||view.hazard?'#ff8e7e':'#62d6bb';
+        return;
+      }
+      root.setAttribute('aria-label','Bind B Hookah checkpoint');
       cue.textContent=result?(result.success?'100 / 100 · Trade covered':'0 / 100 · Crossing failed'):
         'Hush · Bind B / Hookah';
       status.textContent=result?result.reason+' '+view.reveal:view.cue;

@@ -62,12 +62,17 @@ export function percentileTime(day, percentile) {
 }
 export function freshDay() {return {entries:0,judged:0,passed:0,shots:0,hits:0,times:{}};}
 export async function recordHookah(rep) {
+  return recordAuthoredRep(rep, JSON.stringify(['hush-bind-hookah','authored-v1',rep.route,rep.variant]),'Hush · Bind B Hookah');
+}
+export async function recordVaultEntry(rep) {
+  return recordAuthoredRep(rep, JSON.stringify(['vault',rep.shareCode,rep.revision || 'v1']),rep.agent+' · '+(rep.mapSite ? rep.mapSite+' · ' : '')+rep.title);
+}
+async function recordAuthoredRep(rep,angleKey,name) {
   const db=await database(), tx=db.transaction('angles','readwrite'), table=tx.objectStore('angles');
-  const angleKey=JSON.stringify(['hush-bind-hookah','authored-v1',rep.route,rep.variant]);
   const req=table.get(angleKey);
   req.onsuccess=()=>{
     const a=req.result??{angleKey,first:0,misses:0,fixed:0,varied:0,clears:0,retryMisses:0,bookmark:'',days:{}};
-    a.authored=true;a.name='Hush · Bind B Hookah';a.updated=Date.now();
+    a.authored=true;a.name=name;a.updated=Date.now();
     const day=a.days[localDay(a.updated)]??=freshDay();
     if(rep.attempt==='first') {
       a.first++; if(!rep.success)a.misses++;

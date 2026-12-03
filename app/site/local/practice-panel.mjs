@@ -1,9 +1,19 @@
 import {ACTIVE_SETUP, encodeSetup, makeVariation} from './practice-runtime.mjs';
-import {REASONS, listAngles, recordRound, bookmark, recordHookah, reasonsFor, routines, saveRoutines, advanceRoutine, percentileTime} from './practice-store.mjs';
+import {REASONS, listAngles, recordRound, bookmark, recordHookah, recordVaultEntry, reasonsFor, routines, saveRoutines, advanceRoutine, percentileTime} from './practice-store.mjs';
 
 let latest, panel, selected, tab='queue', draft=[], draftName='', auto=true, catalog, saving=Promise.resolve(), busy=false;
-let hushRound=[];
+let hushRound=[], vaultRound=[];
 if(typeof window!=='undefined' && !globalThis.__aimWorkerThread) {
+  window.addEventListener('aim-vault-result',event=>{
+    const rep=event.detail;
+    if (!rep || !/^[a-f0-9]{16}$/.test(rep.shareCode) || !['first','fixed','varied'].includes(rep.attempt) || !Number.isFinite(rep.seconds)) return;
+    if (rep.rep===1) vaultRound=[];
+    saving=saving.catch(()=>{}).then(async()=>{
+      const angleKey=await recordVaultEntry(rep);
+      vaultRound.push({authored:true,angleKey,rep});
+    });
+    saving.catch(e=>message(e.message));
+  });
   window.addEventListener('aim-hookah-result',event=>{
     const rep=event.detail;
     if(!rep || !['first','fixed','varied'].includes(rep.attempt) || !Number.isFinite(rep.seconds)) return;
@@ -45,6 +55,7 @@ function select(values,value,onchange,label) {
 }
 function line(...children) {const row=el('div',null,'ep-row');row.append(...children);return row;}
 function describe(cp) {
+  if(cp.authored && cp.rep.sentinel) return cp.rep.sentinel==='None'?'Open site':cp.rep.sentinel+' setup';
   if(cp.authored) return cp.rep.route+' · '+cp.rep.variant;
   const [,,x,z,direction]=JSON.parse(cp.angleKey);
   const range=Number.isFinite(cp.entry.rangeM)?Math.round(cp.entry.rangeM)+' m · ':'';
@@ -57,6 +68,10 @@ async function catalogItems() {
     catalog=(json.data??[]).filter(i=>/^[a-f0-9]{16}$/i.test(i.shareCode) && !(/^(practice-|routine-)/.test(i.sceneKey)));
   }
   return catalog;
+}
+async function activateVault(code) {
+  const response=await fetch('/api/local/vault-code?'+new URLSearchParams({code}));
+  if(!response.ok) throw Error('This vault route is unavailable.');
 }
 function navigate(code) {
   sessionStorage.setItem('review-play',code);
@@ -80,6 +95,7 @@ async function currentStep(value=routines()) {
     const data=(await response.json()).data;
     const doc=typeof data?.doc==='string'?JSON.parse(data.doc):data?.doc;
     if(!doc?.meta?.id) throw Error('This drill is unavailable. Skip it to continue.');
+    if(doc.meta.vaultEntry) await activateVault(step.code);
     const configured=(step.weapon||step.rank) && await window.__aimDesktop.preparePractice(doc,'drill',step.code,{weapon:step.weapon,rank:step.rank});
     a.expectedScene=configured?.sceneId??doc.meta.id;
     saveRoutines(value);
@@ -139,8 +155,8 @@ function details(angle,refresh) {
     section.append(table);
   }
   if(cp.authored) {
-    section.append(el('p',cp.rep.reason+' · '+cp.rep.seconds+' s · '+cp.rep.attempt),el('p','Use Q after feedback to repeat the timing, E for the next variation, or X to finish.'));
-    section.append(line(button('Play Hush',()=>navigate(cp.rep.shareCode)),button(angle.bookmark?'Remove bookmark':'Bookmark reason',async()=>{await bookmark(angle.angleKey,angle.bookmark?'':cp.rep.reason);await refresh()})));
+    section.append(el('p',cp.rep.reason+' · '+cp.rep.seconds+' s · '+cp.rep.attempt),el('p',cp.rep.sentinel?'Use the drill HUD to retry this route or finish.':'Use Q after feedback to repeat the timing, E for the next variation, or X to finish.'));
+    section.append(line(button(cp.rep.sentinel?'Play vault entry':'Play Hush',async()=>{if(cp.rep.sentinel) await activateVault(cp.rep.shareCode);navigate(cp.rep.shareCode)}),button(angle.bookmark?'Remove bookmark':'Bookmark reason',async()=>{await bookmark(angle.angleKey,angle.bookmark?'':cp.rep.reason);await refresh()})));
     return section;
   }
   const labels=reasonsFor(cp.entry);
@@ -197,7 +213,7 @@ async function render() {
   const box=root.querySelector('article');box.replaceChildren();
   if(tab==='routines') {routineUI(box,angles);return;}
   let rows=angles;
-  if(tab==='round') rows=(latest?.sceneId==='hush-bind-hookah'?hushRound:latest?.checkpoints??[]).map(cp=>({...angles.find(x=>x.angleKey===cp.angleKey),angleKey:cp.angleKey,cp,scene:latest.scene,name:latest.name}));
+  if(tab==='round') rows=(latest?.sceneId==='hush-bind-hookah'?hushRound:latest?.sceneId?.startsWith('vault-')?vaultRound:latest?.checkpoints??[]).map(cp=>({...angles.find(x=>x.angleKey===cp.angleKey),angleKey:cp.angleKey,cp,scene:latest.scene,name:latest.name}));
   if(tab==='saved') rows=angles.filter(x=>x.bookmark);
   if(tab==='queue') rows=angles.filter(x=>x.misses||x.retryMisses);
   if(!rows.length) {box.append(el('p',tab==='round'?(latest?.sceneId==='hush-bind-hookah'?'Hush uses its in-round checkpoint. Press Q at feedback to retry its timing, E for the next timing, or X to submit.':'No eligible entry checkpoints in this round.'):tab==='saved'?'Choose a last-round encounter or weak angle and save a bookmark.':'Flagged entries appear here after a completed drill.'));return;}

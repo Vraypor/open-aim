@@ -8,6 +8,7 @@ function prepare(doc, mode, key, options={}) {
   if (!doc?.meta || !doc.rules || !Array.isArray(doc.actors) || !Array.isArray(doc.spawners) ||
       !['fixed', 'varied','drill'].includes(mode) || typeof key !== 'string') throw Error('Invalid practice setup.');
   if (mode === 'drill') {
+    if (doc.meta.vaultEntry) throw Error('Vault entries use authored equipment. Choose Inherit for weapon and rank.');
     if (doc.meta.id === 'hush-bind-hookah') throw Error('Hush uses authored equipment and timing. Choose Inherit for both settings.');
     if (options.weapon && !weapons.has(options.weapon)) throw Error('Unknown weapon.');
     if (options.rank && (!enemyRank.isRank(options.rank) || !enemyRank.info({doc}).eligible)) throw Error('This drill does not support the selected enemy rank.');

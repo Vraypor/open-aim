@@ -254,6 +254,13 @@
     practiceButton.textContent = "Practice";
     practiceButton.addEventListener("click", () => import("/local/practice-panel.mjs").then(m => m.openPractice()));
     bar.appendChild(practiceButton);
+    const vaultButton = document.createElement("button");
+    vaultButton.type = "button";
+    vaultButton.className = "es-bar-btn";
+    vaultButton.textContent = "Vault entries";
+    vaultButton.setAttribute("aria-haspopup", "dialog");
+    vaultButton.addEventListener("click", () => import("/local/vault-entries.mjs").then(m => m.openVaultEntries(vaultButton)));
+    bar.appendChild(vaultButton);
     // Panels from player-tools.js.
     for (const [label, title, icon, toolMethod] of [
       ["Sens tools", "Sensitivity tools: eDPI, cm/360 and converter from other games", SENS_ICON, "openSens"],

@@ -24,6 +24,11 @@
 
 ## Entry Lab
 
+**Vault entries** in the lobby opens the duelist route catalog. Choose an agent, map, site, and defending sentinel. Each combination offers three routes. The card shows the original instruction, replay check, and available tutorial references. During play, the HUD lists the abilities modeled for that agent. Reach the marked landing and cover the follower's crossing. After feedback, Q retries the same setup and X finishes the drill.
+
+The 756 route briefs use 84 site routes plus 55 tutorial-specific placement overrides. Eleven maps use bundled geometry. Breeze and Fracture use schematic arenas. The fidelity note on each card identifies its practice setting. Sentinel exercises model a wire or swarm encounter. The linked setup videos show the full defensive layouts.
+
+
 In the lobby, open **Scenarios**, then select **Hush | Bind B Hookah** to practice getting a second player through a Killjoy setup. The drill HUD shows the ability and retry controls. Hush abilities and defender timings in this scenario are authored approximations. Use a VALORANT custom game to check lineups and timings.
 
 - Open **Precision review** after a round to inspect head-size-relative error, the first gun-ready sighting, shot directions and overlapping head sightlines. Use holding mode when you intentionally leave room for a swing.

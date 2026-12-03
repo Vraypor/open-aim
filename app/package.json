@@ -28,6 +28,8 @@
       "*.mjs",
       "*.css",
       "training-set.json",
+      "vault-routes.json",
+      "vault-locations.json",
       "package.json",
       "studio/**/*",
       "i18n/**/*",

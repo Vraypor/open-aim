@@ -57,6 +57,16 @@ async function main() {
     await ui.openPractice();const hush=(await s.listAngles()).find(a=>a.authored);
     return [Object.keys(first.days).length,hush.first,hush.misses,hush.fixed,hush.varied,hush.clears];`);
   assert.deepEqual(history,[2,1,1,1,1,1]);
+  const vaultHistory=await run(`const s=await import('/local/practice-store.mjs');
+    const rep={shareCode:'0123456789abcdef',agent:'Jett',mapSite:'Ascent A',title:'Top of generator',sentinel:'Cypher',reason:'Covered the crossing',seconds:8};
+    for(const [i,attempt] of ['first','fixed'].entries())window.dispatchEvent(new CustomEvent('aim-vault-result',{detail:{...rep,rep:i+1,attempt,success:i===1}}));
+    for(let i=0;i<100;i++){
+      const row=(await s.listAngles()).find(a=>a.cp?.rep?.shareCode===rep.shareCode);
+      if(row?.fixed===1)return [row.name,row.first,row.misses,row.clears];
+      await new Promise(r=>setTimeout(r,10));
+    }`);
+  assert.deepEqual(vaultHistory,['Jett · Ascent A · Top of generator',1,1,1]);
+
   console.log('PASS native kernel fixed-state continuation, varied opponent gating, two-day history, Hush Q/E rep events, persistent bookmark and mixed saved routine');win.destroy();
 }
 main().then(()=>{server.close();app.exit(0)},e=>{console.error(e);server.close();app.exit(1)});

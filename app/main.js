@@ -249,6 +249,7 @@ const WORKSHOP_REDIRECT = `http://127.0.0.1:${PORT}/api/local/workshop/oauth/cal
 // An upload the moderator is trying out before deciding: listed in VALORANT Training and
 // served like a drill of their own until it is decided or the game closes.
 let reviewPreview = null;
+const vaultCatalog = require("./vault-catalog.cjs").createCatalog(require("./vault-routes.json"), require("./vault-locations.json"));
 const WORKSHOP_SESSION_FILE = path.join(app.getPath("userData"), "workshop-session.json");
 let oauthPending = null;
 // A session is only ever sent to the service that issued it: switching between the
@@ -687,6 +688,16 @@ async function handle(req, res) {
   }
   // The training list also carries the player's Studio drills (studio-store.js), newest first,
   // and while you record a copycat's run, the recording scene.
+  if (requested === "/api/local/vault-entries") {
+    sendJson(req,res,{routes:vaultCatalog.routes});
+    return;
+  }
+  if (requested === "/api/local/vault-code") {
+    const entry = url.searchParams.has("code") ? vaultCatalog.selectCode(url.searchParams.get("code")) : vaultCatalog.select(url.searchParams.get("id"),url.searchParams.get("sentinel"));
+    if (!entry) { res.writeHead(404).end(); return; }
+    sendJson(req,res,entry);
+    return;
+  }
   const rec = studio.recording();
   const mine = [practiceLaunch.entry(), reviewPreview, rec, ...studio.all()].filter(Boolean);
   // Community pictures from the workshop service: a cover the moderator set
@@ -728,7 +739,7 @@ async function handle(req, res) {
       let hidden = [];
       try { hidden = JSON.parse(fs.readFileSync(path.join(app.getPath("userData"), "lobby-hidden.json"), "utf-8")); } catch {}
       const hide = new Set(Array.isArray(hidden) ? hidden : []);
-      list.data = [...mine.map((e) => e.item).filter((item) => !(item && item.shareCode && (exported(item.shareCode) || hide.has(item.shareCode)))), ...list.data, ...trainingSet.items.map((i) => (drillNames[i.shareCode] ? { ...i, name: drillNames[i.shareCode] } : i))]
+      list.data = [...(vaultCatalog.current() ? [vaultCatalog.current()] : []), ...mine.map((e) => e.item).filter((item) => !(item && item.shareCode && (exported(item.shareCode) || hide.has(item.shareCode)))), ...list.data, ...trainingSet.items.map((i) => (drillNames[i.shareCode] ? { ...i, name: drillNames[i.shareCode] } : i))]
         .filter((item) => item && item.shareCode && !seen.has(item.shareCode) && seen.add(item.shareCode));
       sendJson(req, res, list);
       return;
@@ -804,7 +815,7 @@ async function handle(req, res) {
     };
     const set = url.searchParams.get("set"), code = url.searchParams.get("code") || "";
     if (set !== null) {
-      if (fixedRules.has(code)) { sendJson(req,res,{error:"This drill uses authored rules."}); return; }
+      if (fixedRules.has(code) || vaultCatalog.hasCode(code)) { sendJson(req,res,{error:"This drill uses authored rules."}); return; }
       if (req.headers["x-aim-local"] !== "1" || !enemyRank.isRank(set) || !/^[a-z0-9-]{1,64}$/i.test(code)) { res.writeHead(400).end(); return; }
       let scene = local(code);
       if (RENAME_DIR && trainingSet.scenes[code] && scene && enemyRank.info(scene).eligible) {
@@ -834,7 +845,7 @@ async function handle(req, res) {
     for (const c of (url.searchParams.get("codes") || "").split(",").slice(0, 200)) {
       if (!/^[a-z0-9-]{1,64}$/i.test(c)) continue;
       const scene = local(c);
-      if (fixedRules.has(c)) {out[c] = {eligible:false};continue;}
+      if (fixedRules.has(c) || vaultCatalog.hasCode(c)) {out[c] = {eligible:false};continue;}
       out[c] = scene ? enemyRank.info(scene, enemyRanks[c]) : { eligible: false };
       // new-drill-tag-v1: the drills exported from the Creator (they carry aimShuffle) get a NEW tag on their card.
       if (scene && scene.aimShuffle && trainingSet.scenes[c]) out[c].isNew = true;
@@ -850,6 +861,8 @@ async function handle(req, res) {
   }
   if (requested.startsWith(SCENE_PREFIX)) {
     const code = requested.slice(SCENE_PREFIX.length);
+    const vault = vaultCatalog.sceneFor(code);
+    if (vault) { sendJson(req,res,{code:"00000",data:vault.scene,msg:"",local:true}); return; }
     const own = mine.find((e) => e.item.shareCode === code);
     if (own && own === practiceLaunch.entry()) { sendJson(req, res, {code:"00000", data:own.scene, local:true}); return; }
     const bundled = trainingSet.scenes[code];

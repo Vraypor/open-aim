@@ -57,7 +57,7 @@ export function createPracticeCapture() {
       return;
     }
     // Wave scheduling is external to the kernel save state. Bound custom scene capture costs.
-    if (scene.meta.id === 'hush-bind-hookah' || snapshot.waves || snapshot.actors.length > 64 || checkpoints.length >= 24) return;
+    if (scene.meta.id === 'hush-bind-hookah' || scene.meta.vaultEntry || snapshot.waves || snapshot.actors.length > 64 || checkpoints.length >= 24) return;
     if (previous && entries) {
       for (const entry of entries) {
         const actor = snapshot.actors.find(a => a.id === entry.actorId);

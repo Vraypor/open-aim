@@ -1,0 +1,6582 @@
+{
+  "Abyss A": [
+    {
+      "mapId": "infinity",
+      "start": {
+        "x": 13,
+        "y": 8,
+        "z": -38
+      },
+      "landing": {
+        "x": 2,
+        "y": 8,
+        "z": -39
+      },
+      "defender": {
+        "x": -8,
+        "y": 8,
+        "z": -41
+      },
+      "name": "A Main to front site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Ultimate on Tower": {
+          "mapId": "infinity",
+          "start": {
+            "x": 13,
+            "y": 8,
+            "z": -39
+          },
+          "landing": {
+            "x": 2,
+            "y": 8,
+            "z": -39
+          },
+          "defender": {
+            "x": -1,
+            "y": 12,
+            "z": -35
+          },
+          "name": "Ultimate on Tower",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "infinity",
+      "start": {
+        "x": 7,
+        "y": 8,
+        "z": -44
+      },
+      "landing": {
+        "x": 1,
+        "y": 8,
+        "z": -51
+      },
+      "defender": {
+        "x": -6,
+        "y": 8,
+        "z": -43
+      },
+      "name": "A Main to the bridge-side edge",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Deep pull entry": {
+          "mapId": "infinity",
+          "start": {
+            "x": 13,
+            "y": 8,
+            "z": -40
+          },
+          "landing": {
+            "x": -8,
+            "y": 8,
+            "z": -39
+          },
+          "defender": {
+            "x": -23,
+            "y": 8,
+            "z": -50
+          },
+          "name": "Deep pull entry",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "infinity",
+      "start": {
+        "x": -20,
+        "y": 10,
+        "z": -29
+      },
+      "landing": {
+        "x": -12,
+        "y": 8,
+        "z": -39
+      },
+      "defender": {
+        "x": -2,
+        "y": 8,
+        "z": -44
+      },
+      "name": "A Main with Link pressure",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Tower landing": {
+          "mapId": "infinity",
+          "start": {
+            "x": 13,
+            "y": 8,
+            "z": -39
+          },
+          "landing": {
+            "x": 0,
+            "y": 12,
+            "z": -35
+          },
+          "defender": {
+            "x": -8,
+            "y": 8,
+            "z": -38
+          },
+          "name": "Tower landing",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Abyss B": [
+    {
+      "mapId": "infinity",
+      "start": {
+        "x": 13,
+        "y": 4,
+        "z": 44
+      },
+      "landing": {
+        "x": 0,
+        "y": 6,
+        "z": 46
+      },
+      "defender": {
+        "x": -12,
+        "y": 6,
+        "z": 48
+      },
+      "name": "B Main to the first solid cover",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "B Main to back site": {
+          "mapId": "infinity",
+          "start": {
+            "x": 12,
+            "y": 4,
+            "z": 44
+          },
+          "landing": {
+            "x": -14,
+            "y": 6,
+            "z": 48
+          },
+          "defender": {
+            "x": -21,
+            "y": 10,
+            "z": 41
+          },
+          "name": "B Main to back site",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Deep B landing": {
+          "mapId": "infinity",
+          "start": {
+            "x": 10,
+            "y": 4.19,
+            "z": 45
+          },
+          "landing": {
+            "x": -15,
+            "y": 6,
+            "z": 49
+          },
+          "defender": {
+            "x": -19,
+            "y": 6,
+            "z": 44
+          },
+          "name": "Deep B landing",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "infinity",
+      "start": {
+        "x": 14,
+        "y": 4,
+        "z": 52
+      },
+      "landing": {
+        "x": 0,
+        "y": 6,
+        "z": 53
+      },
+      "defender": {
+        "x": -9,
+        "y": 6,
+        "z": 49
+      },
+      "name": "B Main along the Danger side",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "infinity",
+      "start": {
+        "x": -23,
+        "y": 8,
+        "z": 25
+      },
+      "landing": {
+        "x": -21,
+        "y": 10,
+        "z": 39
+      },
+      "defender": {
+        "x": -14,
+        "y": 6,
+        "z": 38
+      },
+      "name": "B Link split onto B",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Ledge-side wall crossing": {
+          "mapId": "infinity",
+          "start": {
+            "x": 14,
+            "y": 4,
+            "z": 52
+          },
+          "landing": {
+            "x": 0,
+            "y": 6,
+            "z": 53
+          },
+          "defender": {
+            "x": -9,
+            "y": 6,
+            "z": 49
+          },
+          "name": "Ledge-side wall crossing",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Ascent A": [
+    {
+      "mapId": "ascent",
+      "start": {
+        "x": -50,
+        "y": 4,
+        "z": -60
+      },
+      "landing": {
+        "x": -67,
+        "y": 5,
+        "z": -57
+      },
+      "defender": {
+        "x": -73,
+        "y": 5,
+        "z": -62
+      },
+      "name": "A Main to generator",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "ascent",
+      "start": {
+        "x": -53,
+        "y": 4,
+        "z": -63
+      },
+      "landing": {
+        "x": -68,
+        "y": 5,
+        "z": -60
+      },
+      "defender": {
+        "x": -78,
+        "y": 5,
+        "z": -63
+      },
+      "name": "A Main toward the dice boxes",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Rafters entry": {
+          "mapId": "ascent",
+          "start": {
+            "x": -52,
+            "y": 4,
+            "z": -63
+          },
+          "landing": {
+            "x": -79,
+            "y": 8.25,
+            "z": -64
+          },
+          "defender": {
+            "x": -73,
+            "y": 5,
+            "z": -68
+          },
+          "name": "Rafters entry",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Top of generator": {
+          "mapId": "ascent",
+          "start": {
+            "x": -52,
+            "y": 4,
+            "z": -63
+          },
+          "landing": {
+            "x": -71,
+            "y": 9,
+            "z": -55
+          },
+          "defender": {
+            "x": -77,
+            "y": 5,
+            "z": -58
+          },
+          "name": "Top of generator",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "ascent",
+      "start": {
+        "x": -59,
+        "y": 4,
+        "z": -42
+      },
+      "landing": {
+        "x": -65,
+        "y": 5.25,
+        "z": -52
+      },
+      "defender": {
+        "x": -70,
+        "y": 5,
+        "z": -59
+      },
+      "name": "Tree split onto A",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Ascent B": [
+    {
+      "mapId": "ascent",
+      "start": {
+        "x": -57,
+        "y": 1,
+        "z": 17
+      },
+      "landing": {
+        "x": -66,
+        "y": 1,
+        "z": 14
+      },
+      "defender": {
+        "x": -72,
+        "y": 1,
+        "z": 22
+      },
+      "name": "B Main to Lane",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "ascent",
+      "start": {
+        "x": -59,
+        "y": 1,
+        "z": 19
+      },
+      "landing": {
+        "x": -69,
+        "y": 1,
+        "z": 24
+      },
+      "defender": {
+        "x": -77,
+        "y": -1,
+        "z": 30
+      },
+      "name": "B Main down Stairs",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Boathouse target": {
+          "mapId": "ascent",
+          "start": {
+            "x": -59,
+            "y": 1,
+            "z": 18
+          },
+          "landing": {
+            "x": -72,
+            "y": -1,
+            "z": 29
+          },
+          "defender": {
+            "x": -78,
+            "y": -1,
+            "z": 40
+          },
+          "name": "Boathouse target",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Wall into Market": {
+          "mapId": "ascent",
+          "start": {
+            "x": -59,
+            "y": 1,
+            "z": 15
+          },
+          "landing": {
+            "x": -72,
+            "y": 3,
+            "z": 8
+          },
+          "defender": {
+            "x": -78,
+            "y": 3,
+            "z": -3
+          },
+          "name": "Wall into Market",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "ascent",
+      "start": {
+        "x": -76,
+        "y": 3,
+        "z": -7
+      },
+      "landing": {
+        "x": -79,
+        "y": 3,
+        "z": 5
+      },
+      "defender": {
+        "x": -78,
+        "y": 1,
+        "z": 21
+      },
+      "name": "Market split onto B",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Bind A": [
+    {
+      "mapId": "duality",
+      "start": {
+        "x": 8,
+        "y": 2,
+        "z": -88
+      },
+      "landing": {
+        "x": 3,
+        "y": 2,
+        "z": -102
+      },
+      "defender": {
+        "x": 0,
+        "y": 2,
+        "z": -110
+      },
+      "name": "A Short to Lamps",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "A Short to Heaven": {
+          "mapId": "duality",
+          "start": {
+            "x": 8,
+            "y": 2,
+            "z": -89
+          },
+          "landing": {
+            "x": 30,
+            "y": 4.18,
+            "z": -121
+          },
+          "defender": {
+            "x": 31,
+            "y": 1,
+            "z": -110
+          },
+          "name": "A Short to Heaven",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "duality",
+      "start": {
+        "x": 44,
+        "y": 1,
+        "z": -94
+      },
+      "landing": {
+        "x": 34,
+        "y": 1,
+        "z": -100
+      },
+      "defender": {
+        "x": 29,
+        "y": 1,
+        "z": -108
+      },
+      "name": "Showers to the site crates",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "A Short into Lamps": {
+          "mapId": "duality",
+          "start": {
+            "x": 8,
+            "y": 2,
+            "z": -88
+          },
+          "landing": {
+            "x": 3,
+            "y": 2,
+            "z": -102
+          },
+          "defender": {
+            "x": 0,
+            "y": 2,
+            "z": -110
+          },
+          "name": "A Short into Lamps",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Low Leer through Lamps": {
+          "mapId": "duality",
+          "start": {
+            "x": 8,
+            "y": 2,
+            "z": -88
+          },
+          "landing": {
+            "x": 3,
+            "y": 2,
+            "z": -102
+          },
+          "defender": {
+            "x": 0,
+            "y": 2,
+            "z": -110
+          },
+          "name": "Low Leer through Lamps",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Cubby facing Lamps": {
+          "mapId": "duality",
+          "start": {
+            "x": 8,
+            "y": 2,
+            "z": -88
+          },
+          "landing": {
+            "x": 9,
+            "y": 2,
+            "z": -98
+          },
+          "defender": {
+            "x": 1,
+            "y": 2,
+            "z": -102
+          },
+          "name": "Cubby facing Lamps",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "duality",
+      "start": {
+        "x": 10,
+        "y": 2,
+        "z": -90
+      },
+      "landing": {
+        "x": 19,
+        "y": 1,
+        "z": -102
+      },
+      "defender": {
+        "x": 28,
+        "y": 1,
+        "z": -113
+      },
+      "name": "A Short around truck",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Contest close Baths": {
+          "mapId": "duality",
+          "start": {
+            "x": 42,
+            "y": 1,
+            "z": -85
+          },
+          "landing": {
+            "x": 45,
+            "y": 1,
+            "z": -94
+          },
+          "defender": {
+            "x": 40,
+            "y": 1,
+            "z": -95
+          },
+          "name": "Contest close Baths",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Back U-Hall": {
+          "mapId": "duality",
+          "start": {
+            "x": 7,
+            "y": 2,
+            "z": -90
+          },
+          "landing": {
+            "x": 2,
+            "y": 2,
+            "z": -109
+          },
+          "defender": {
+            "x": 6,
+            "y": 2.05,
+            "z": -111
+          },
+          "name": "Back U-Hall",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Bind B": [
+    {
+      "mapId": "duality",
+      "start": {
+        "x": -43,
+        "y": 5,
+        "z": -95
+      },
+      "landing": {
+        "x": -44,
+        "y": 3,
+        "z": -105
+      },
+      "defender": {
+        "x": -43,
+        "y": 3,
+        "z": -115
+      },
+      "name": "Hookah window to front site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Hookah to back site": {
+          "mapId": "duality",
+          "start": {
+            "x": -43,
+            "y": 5,
+            "z": -96
+          },
+          "landing": {
+            "x": -45,
+            "y": 3.06,
+            "z": -115
+          },
+          "defender": {
+            "x": -39,
+            "y": 3,
+            "z": -122
+          },
+          "name": "Hookah to back site",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "B Long tether into the rear recess": {
+          "mapId": "duality",
+          "start": {
+            "x": -58,
+            "y": 3,
+            "z": -94
+          },
+          "landing": {
+            "x": -63,
+            "y": 3,
+            "z": -115
+          },
+          "defender": {
+            "x": -60,
+            "y": 3,
+            "z": -123
+          },
+          "name": "B Long tether into the rear recess",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "duality",
+      "start": {
+        "x": -58,
+        "y": 3,
+        "z": -94
+      },
+      "landing": {
+        "x": -63,
+        "y": 3,
+        "z": -106
+      },
+      "defender": {
+        "x": -68,
+        "y": 3,
+        "z": -112
+      },
+      "name": "Garden from B Long to Elbow",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Hookah into the tunnel": {
+          "mapId": "duality",
+          "start": {
+            "x": -43,
+            "y": 5,
+            "z": -96
+          },
+          "landing": {
+            "x": -43,
+            "y": 3,
+            "z": -113
+          },
+          "defender": {
+            "x": -49,
+            "y": 3.06,
+            "z": -117
+          },
+          "name": "Hookah into the tunnel",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Hinder and pressure back site": {
+          "mapId": "duality",
+          "start": {
+            "x": -43,
+            "y": 5,
+            "z": -95
+          },
+          "landing": {
+            "x": -44,
+            "y": 3,
+            "z": -105
+          },
+          "defender": {
+            "x": -43,
+            "y": 3,
+            "z": -115
+          },
+          "name": "Hinder and pressure back site",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "duality",
+      "start": {
+        "x": -56,
+        "y": 3,
+        "z": -93
+      },
+      "landing": {
+        "x": -53,
+        "y": 3,
+        "z": -106
+      },
+      "defender": {
+        "x": -42,
+        "y": 3,
+        "z": -114
+      },
+      "name": "B Long past the front of the tube",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "B Long to Elbow": {
+          "mapId": "duality",
+          "start": {
+            "x": -58,
+            "y": 3,
+            "z": -94
+          },
+          "landing": {
+            "x": -63,
+            "y": 3,
+            "z": -106
+          },
+          "defender": {
+            "x": -68,
+            "y": 3,
+            "z": -112
+          },
+          "name": "B Long to Elbow",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Hookah jump-check and bounce": {
+          "mapId": "duality",
+          "start": {
+            "x": -43,
+            "y": 5,
+            "z": -95
+          },
+          "landing": {
+            "x": -44,
+            "y": 3,
+            "z": -105
+          },
+          "defender": {
+            "x": -43,
+            "y": 3,
+            "z": -115
+          },
+          "name": "Hookah jump-check and bounce",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Ultimate into Elbow": {
+          "mapId": "duality",
+          "start": {
+            "x": -58,
+            "y": 3,
+            "z": -94
+          },
+          "landing": {
+            "x": -63,
+            "y": 3,
+            "z": -106
+          },
+          "defender": {
+            "x": -68,
+            "y": 3,
+            "z": -112
+          },
+          "name": "Ultimate into Elbow",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Breeze A": [
+    {
+      "mapId": null,
+      "name": "A Shop to the near pyramid",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": -8,
+        "y": 0,
+        "z": 15
+      },
+      "landing": {
+        "x": -11,
+        "y": 0,
+        "z": 3
+      },
+      "defender": {
+        "x": -12,
+        "y": 0,
+        "z": -8
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#686456",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-0",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 0.45,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 0.9,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-1",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 1.35,
+            "z": -2
+          },
+          "size": {
+            "x": 4.5,
+            "y": 0.9,
+            "z": 4.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-2",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 2.25,
+            "z": -2
+          },
+          "size": {
+            "x": 3,
+            "y": 0.9,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-3",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 3.1500000000000004,
+            "z": -2
+          },
+          "size": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 1.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-0",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 0.45,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 0.9,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-1",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 1.35,
+            "z": -2
+          },
+          "size": {
+            "x": 4.5,
+            "y": 0.9,
+            "z": 4.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-2",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 2.25,
+            "z": -2
+          },
+          "size": {
+            "x": 3,
+            "y": 0.9,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-3",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 3.1500000000000004,
+            "z": -2
+          },
+          "size": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 1.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "shop-divider",
+          "shape": "box",
+          "position": {
+            "x": -12,
+            "y": 2.0,
+            "z": 14
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-divider",
+          "shape": "box",
+          "position": {
+            "x": 11,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "mid-door-left",
+          "shape": "box",
+          "position": {
+            "x": -14,
+            "y": 2.0,
+            "z": -12
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "mid-door-right",
+          "shape": "box",
+          "position": {
+            "x": -14,
+            "y": 2.0,
+            "z": 5
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "back-site",
+          "shape": "box",
+          "position": {
+            "x": 1,
+            "y": 1.0,
+            "z": -16
+          },
+          "size": {
+            "x": 7,
+            "y": 2,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ],
+      "overrides": {
+        "Between the pyramids": {
+          "mapId": null,
+          "name": "Between the pyramids",
+          "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+          "start": {
+            "x": 3,
+            "y": 0,
+            "z": 15
+          },
+          "landing": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "defender": {
+            "x": 2,
+            "y": 0,
+            "z": -12
+          },
+          "blocks": [
+            {
+              "id": "ground",
+              "shape": "plane",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 48,
+                "y": 0.4,
+                "z": 50
+              },
+              "rotationY": 0,
+              "color": "#686456",
+              "collidable": true
+            },
+            {
+              "id": "back-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": -22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "left-wall",
+              "shape": "box",
+              "position": {
+                "x": -22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "right-wall",
+              "shape": "box",
+              "position": {
+                "x": 22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "entry-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": 22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "west-pyramid-0",
+              "shape": "box",
+              "position": {
+                "x": -7,
+                "y": 0.45,
+                "z": -2
+              },
+              "size": {
+                "x": 6,
+                "y": 0.9,
+                "z": 6
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "west-pyramid-1",
+              "shape": "box",
+              "position": {
+                "x": -7,
+                "y": 1.35,
+                "z": -2
+              },
+              "size": {
+                "x": 4.5,
+                "y": 0.9,
+                "z": 4.5
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "west-pyramid-2",
+              "shape": "box",
+              "position": {
+                "x": -7,
+                "y": 2.25,
+                "z": -2
+              },
+              "size": {
+                "x": 3,
+                "y": 0.9,
+                "z": 3
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "west-pyramid-3",
+              "shape": "box",
+              "position": {
+                "x": -7,
+                "y": 3.1500000000000004,
+                "z": -2
+              },
+              "size": {
+                "x": 1.5,
+                "y": 0.9,
+                "z": 1.5
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "east-pyramid-0",
+              "shape": "box",
+              "position": {
+                "x": 7,
+                "y": 0.45,
+                "z": -2
+              },
+              "size": {
+                "x": 6,
+                "y": 0.9,
+                "z": 6
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "east-pyramid-1",
+              "shape": "box",
+              "position": {
+                "x": 7,
+                "y": 1.35,
+                "z": -2
+              },
+              "size": {
+                "x": 4.5,
+                "y": 0.9,
+                "z": 4.5
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "east-pyramid-2",
+              "shape": "box",
+              "position": {
+                "x": 7,
+                "y": 2.25,
+                "z": -2
+              },
+              "size": {
+                "x": 3,
+                "y": 0.9,
+                "z": 3
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "east-pyramid-3",
+              "shape": "box",
+              "position": {
+                "x": 7,
+                "y": 3.1500000000000004,
+                "z": -2
+              },
+              "size": {
+                "x": 1.5,
+                "y": 0.9,
+                "z": 1.5
+              },
+              "rotationY": 0,
+              "color": "#727d80",
+              "collidable": true
+            },
+            {
+              "id": "shop-divider",
+              "shape": "box",
+              "position": {
+                "x": -12,
+                "y": 2.0,
+                "z": 14
+              },
+              "size": {
+                "x": 2,
+                "y": 4,
+                "z": 10
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "main-divider",
+              "shape": "box",
+              "position": {
+                "x": 11,
+                "y": 2.0,
+                "z": 15
+              },
+              "size": {
+                "x": 2,
+                "y": 4,
+                "z": 10
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "mid-door-left",
+              "shape": "box",
+              "position": {
+                "x": -14,
+                "y": 2.0,
+                "z": -12
+              },
+              "size": {
+                "x": 2,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "mid-door-right",
+              "shape": "box",
+              "position": {
+                "x": -14,
+                "y": 2.0,
+                "z": 5
+              },
+              "size": {
+                "x": 2,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "back-site",
+              "shape": "box",
+              "position": {
+                "x": 1,
+                "y": 1.0,
+                "z": -16
+              },
+              "size": {
+                "x": 7,
+                "y": 2,
+                "z": 3
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mapId": null,
+      "name": "A Main between the pyramids",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": 3,
+        "y": 0,
+        "z": 15
+      },
+      "landing": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "defender": {
+        "x": 2,
+        "y": 0,
+        "z": -12
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#686456",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-0",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 0.45,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 0.9,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-1",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 1.35,
+            "z": -2
+          },
+          "size": {
+            "x": 4.5,
+            "y": 0.9,
+            "z": 4.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-2",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 2.25,
+            "z": -2
+          },
+          "size": {
+            "x": 3,
+            "y": 0.9,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-3",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 3.1500000000000004,
+            "z": -2
+          },
+          "size": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 1.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-0",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 0.45,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 0.9,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-1",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 1.35,
+            "z": -2
+          },
+          "size": {
+            "x": 4.5,
+            "y": 0.9,
+            "z": 4.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-2",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 2.25,
+            "z": -2
+          },
+          "size": {
+            "x": 3,
+            "y": 0.9,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-3",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 3.1500000000000004,
+            "z": -2
+          },
+          "size": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 1.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "shop-divider",
+          "shape": "box",
+          "position": {
+            "x": -12,
+            "y": 2.0,
+            "z": 14
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-divider",
+          "shape": "box",
+          "position": {
+            "x": 11,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "mid-door-left",
+          "shape": "box",
+          "position": {
+            "x": -14,
+            "y": 2.0,
+            "z": -12
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "mid-door-right",
+          "shape": "box",
+          "position": {
+            "x": -14,
+            "y": 2.0,
+            "z": 5
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "back-site",
+          "shape": "box",
+          "position": {
+            "x": 1,
+            "y": 1.0,
+            "z": -16
+          },
+          "size": {
+            "x": 7,
+            "y": 2,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    },
+    {
+      "mapId": null,
+      "name": "Mid Doors split toward A",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": -19,
+        "y": 0,
+        "z": -4
+      },
+      "landing": {
+        "x": -11,
+        "y": 0,
+        "z": -5
+      },
+      "defender": {
+        "x": -2,
+        "y": 0,
+        "z": -11
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#686456",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-0",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 0.45,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 0.9,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-1",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 1.35,
+            "z": -2
+          },
+          "size": {
+            "x": 4.5,
+            "y": 0.9,
+            "z": 4.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-2",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 2.25,
+            "z": -2
+          },
+          "size": {
+            "x": 3,
+            "y": 0.9,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "west-pyramid-3",
+          "shape": "box",
+          "position": {
+            "x": -7,
+            "y": 3.1500000000000004,
+            "z": -2
+          },
+          "size": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 1.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-0",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 0.45,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 0.9,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-1",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 1.35,
+            "z": -2
+          },
+          "size": {
+            "x": 4.5,
+            "y": 0.9,
+            "z": 4.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-2",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 2.25,
+            "z": -2
+          },
+          "size": {
+            "x": 3,
+            "y": 0.9,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "east-pyramid-3",
+          "shape": "box",
+          "position": {
+            "x": 7,
+            "y": 3.1500000000000004,
+            "z": -2
+          },
+          "size": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 1.5
+          },
+          "rotationY": 0,
+          "color": "#727d80",
+          "collidable": true
+        },
+        {
+          "id": "shop-divider",
+          "shape": "box",
+          "position": {
+            "x": -12,
+            "y": 2.0,
+            "z": 14
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-divider",
+          "shape": "box",
+          "position": {
+            "x": 11,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "mid-door-left",
+          "shape": "box",
+          "position": {
+            "x": -14,
+            "y": 2.0,
+            "z": -12
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "mid-door-right",
+          "shape": "box",
+          "position": {
+            "x": -14,
+            "y": 2.0,
+            "z": 5
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "back-site",
+          "shape": "box",
+          "position": {
+            "x": 1,
+            "y": 1.0,
+            "z": -16
+          },
+          "size": {
+            "x": 7,
+            "y": 2,
+            "z": 3
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    }
+  ],
+  "Breeze B": [
+    {
+      "mapId": null,
+      "name": "B Main to the front pillar",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": -3,
+        "y": 0,
+        "z": 17
+      },
+      "landing": {
+        "x": -4,
+        "y": 0,
+        "z": 3
+      },
+      "defender": {
+        "x": -9,
+        "y": 0,
+        "z": -8
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#656051",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "pillar",
+          "shape": "cylinder",
+          "position": {
+            "x": 0,
+            "y": 3.5,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 7,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#767365",
+          "collidable": true
+        },
+        {
+          "id": "main-entry-left",
+          "shape": "box",
+          "position": {
+            "x": -9,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry-right",
+          "shape": "box",
+          "position": {
+            "x": 5,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tunnel-north",
+          "shape": "box",
+          "position": {
+            "x": 13,
+            "y": 2.0,
+            "z": -9
+          },
+          "size": {
+            "x": 12,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tunnel-south",
+          "shape": "box",
+          "position": {
+            "x": 14,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 10,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "back-wall-cover",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -14
+          },
+          "size": {
+            "x": 7,
+            "y": 3,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    },
+    {
+      "mapId": null,
+      "name": "B Tunnel split from Mid",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": 18,
+        "y": 0,
+        "z": -5
+      },
+      "landing": {
+        "x": 7,
+        "y": 0,
+        "z": -5
+      },
+      "defender": {
+        "x": 0,
+        "y": 0,
+        "z": -12
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#656051",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "pillar",
+          "shape": "cylinder",
+          "position": {
+            "x": 0,
+            "y": 3.5,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 7,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#767365",
+          "collidable": true
+        },
+        {
+          "id": "main-entry-left",
+          "shape": "box",
+          "position": {
+            "x": -9,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry-right",
+          "shape": "box",
+          "position": {
+            "x": 5,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tunnel-north",
+          "shape": "box",
+          "position": {
+            "x": 13,
+            "y": 2.0,
+            "z": -9
+          },
+          "size": {
+            "x": 12,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tunnel-south",
+          "shape": "box",
+          "position": {
+            "x": 14,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 10,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "back-wall-cover",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -14
+          },
+          "size": {
+            "x": 7,
+            "y": 3,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    },
+    {
+      "mapId": null,
+      "name": "B Main toward Back",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": -5,
+        "y": 0,
+        "z": 14
+      },
+      "landing": {
+        "x": -6,
+        "y": 0,
+        "z": -6
+      },
+      "defender": {
+        "x": -12,
+        "y": 0,
+        "z": -16
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#656051",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "pillar",
+          "shape": "cylinder",
+          "position": {
+            "x": 0,
+            "y": 3.5,
+            "z": -2
+          },
+          "size": {
+            "x": 6,
+            "y": 7,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#767365",
+          "collidable": true
+        },
+        {
+          "id": "main-entry-left",
+          "shape": "box",
+          "position": {
+            "x": -9,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry-right",
+          "shape": "box",
+          "position": {
+            "x": 5,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tunnel-north",
+          "shape": "box",
+          "position": {
+            "x": 13,
+            "y": 2.0,
+            "z": -9
+          },
+          "size": {
+            "x": 12,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tunnel-south",
+          "shape": "box",
+          "position": {
+            "x": 14,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 10,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "back-wall-cover",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -14
+          },
+          "size": {
+            "x": 7,
+            "y": 3,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    }
+  ],
+  "Corrode A": [
+    {
+      "mapId": "rook",
+      "start": {
+        "x": 15,
+        "y": 4.62,
+        "z": -51
+      },
+      "landing": {
+        "x": -9,
+        "y": 6,
+        "z": -54
+      },
+      "defender": {
+        "x": -18,
+        "y": 6,
+        "z": -53
+      },
+      "name": "A Main to Pocket",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Yard entry": {
+          "mapId": "rook",
+          "start": {
+            "x": -5,
+            "y": 6,
+            "z": -54
+          },
+          "landing": {
+            "x": -14,
+            "y": 6,
+            "z": -43
+          },
+          "defender": {
+            "x": -22,
+            "y": 6,
+            "z": -40
+          },
+          "name": "Yard entry",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "rook",
+      "start": {
+        "x": -5,
+        "y": 6,
+        "z": -54
+      },
+      "landing": {
+        "x": -14,
+        "y": 6,
+        "z": -43
+      },
+      "defender": {
+        "x": -22,
+        "y": 6,
+        "z": -40
+      },
+      "name": "A Main toward Yard",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Elbow entry": {
+          "mapId": "rook",
+          "start": {
+            "x": -11,
+            "y": 5,
+            "z": -21
+          },
+          "landing": {
+            "x": -15,
+            "y": 5.19,
+            "z": -32
+          },
+          "defender": {
+            "x": -23,
+            "y": 6,
+            "z": -38
+          },
+          "name": "Elbow entry",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "rook",
+      "start": {
+        "x": -11,
+        "y": 5,
+        "z": -21
+      },
+      "landing": {
+        "x": -15,
+        "y": 5.19,
+        "z": -32
+      },
+      "defender": {
+        "x": -23,
+        "y": 6,
+        "z": -38
+      },
+      "name": "A Elbow split toward site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Corrode B": [
+    {
+      "mapId": "rook",
+      "start": {
+        "x": 1,
+        "y": 7,
+        "z": 38
+      },
+      "landing": {
+        "x": -9,
+        "y": 7,
+        "z": 40
+      },
+      "defender": {
+        "x": -17,
+        "y": 6,
+        "z": 35
+      },
+      "name": "B Main toward the first site cover",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "B Tower": {
+          "mapId": "rook",
+          "start": {
+            "x": -4,
+            "y": 7,
+            "z": 43
+          },
+          "landing": {
+            "x": -16,
+            "y": 6,
+            "z": 39
+          },
+          "defender": {
+            "x": -26,
+            "y": 6,
+            "z": 36
+          },
+          "name": "B Tower",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "rook",
+      "start": {
+        "x": -4,
+        "y": 7,
+        "z": 43
+      },
+      "landing": {
+        "x": -16,
+        "y": 6,
+        "z": 39
+      },
+      "defender": {
+        "x": -26,
+        "y": 6,
+        "z": 36
+      },
+      "name": "B Main toward the Tower side",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "B back site": {
+          "mapId": "rook",
+          "start": {
+            "x": -3,
+            "y": 7,
+            "z": 40
+          },
+          "landing": {
+            "x": -22,
+            "y": 6,
+            "z": 36
+          },
+          "defender": {
+            "x": -27,
+            "y": 6,
+            "z": 29
+          },
+          "name": "B back site",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "rook",
+      "start": {
+        "x": -17,
+        "y": 6,
+        "z": 16
+      },
+      "landing": {
+        "x": -16,
+        "y": 6,
+        "z": 25
+      },
+      "defender": {
+        "x": -25,
+        "y": 6,
+        "z": 32
+      },
+      "name": "B Elbow split",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Fracture A": [
+    {
+      "mapId": null,
+      "name": "A Main onto lower site",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "landing": {
+        "x": -2,
+        "y": 0,
+        "z": 1
+      },
+      "defender": {
+        "x": -8,
+        "y": 0,
+        "z": -12
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#59605c",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "lower-default",
+          "shape": "box",
+          "position": {
+            "x": 3,
+            "y": 1.0,
+            "z": -4
+          },
+          "size": {
+            "x": 6,
+            "y": 2,
+            "z": 5
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "upper-site",
+          "shape": "box",
+          "position": {
+            "x": 8,
+            "y": 1.5,
+            "z": -11
+          },
+          "size": {
+            "x": 9,
+            "y": 3,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "upper-site-stairs",
+          "shape": "stairs",
+          "position": {
+            "x": 8,
+            "y": 1.5,
+            "z": -17
+          },
+          "size": {
+            "x": 5,
+            "y": 3,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true,
+          "steps": 12
+        },
+        {
+          "id": "dish-drop",
+          "shape": "box",
+          "position": {
+            "x": -15,
+            "y": 2.0,
+            "z": -5
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 9
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry",
+          "shape": "box",
+          "position": {
+            "x": -6,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "door-left",
+          "shape": "box",
+          "position": {
+            "x": 12,
+            "y": 2.0,
+            "z": 9
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "sands-divider",
+          "shape": "box",
+          "position": {
+            "x": 16,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ],
+      "overrides": {
+        "Doors toward defender spawn": {
+          "mapId": null,
+          "name": "Doors toward defender spawn",
+          "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+          "start": {
+            "x": 17,
+            "y": 0,
+            "z": 11
+          },
+          "landing": {
+            "x": 8,
+            "y": 0,
+            "z": 2
+          },
+          "defender": {
+            "x": 2,
+            "y": 0,
+            "z": -1
+          },
+          "blocks": [
+            {
+              "id": "ground",
+              "shape": "plane",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 48,
+                "y": 0.4,
+                "z": 50
+              },
+              "rotationY": 0,
+              "color": "#59605c",
+              "collidable": true
+            },
+            {
+              "id": "back-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": -22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "left-wall",
+              "shape": "box",
+              "position": {
+                "x": -22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "right-wall",
+              "shape": "box",
+              "position": {
+                "x": 22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "entry-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": 22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "lower-default",
+              "shape": "box",
+              "position": {
+                "x": 3,
+                "y": 1.0,
+                "z": -4
+              },
+              "size": {
+                "x": 6,
+                "y": 2,
+                "z": 5
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "upper-site",
+              "shape": "box",
+              "position": {
+                "x": 8,
+                "y": 1.5,
+                "z": -11
+              },
+              "size": {
+                "x": 9,
+                "y": 3,
+                "z": 6
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "upper-site-stairs",
+              "shape": "stairs",
+              "position": {
+                "x": 8,
+                "y": 1.5,
+                "z": -17
+              },
+              "size": {
+                "x": 5,
+                "y": 3,
+                "z": 6
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true,
+              "steps": 12
+            },
+            {
+              "id": "dish-drop",
+              "shape": "box",
+              "position": {
+                "x": -15,
+                "y": 2.0,
+                "z": -5
+              },
+              "size": {
+                "x": 8,
+                "y": 4,
+                "z": 9
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "main-entry",
+              "shape": "box",
+              "position": {
+                "x": -6,
+                "y": 2.0,
+                "z": 15
+              },
+              "size": {
+                "x": 2,
+                "y": 4,
+                "z": 10
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "door-left",
+              "shape": "box",
+              "position": {
+                "x": 12,
+                "y": 2.0,
+                "z": 9
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "sands-divider",
+              "shape": "box",
+              "position": {
+                "x": 16,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 8,
+                "y": 4,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mapId": null,
+      "name": "A Dish through Drop",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": -16,
+        "y": 4,
+        "z": -5
+      },
+      "landing": {
+        "x": -8,
+        "y": 0,
+        "z": -6
+      },
+      "defender": {
+        "x": -4,
+        "y": 0,
+        "z": -15
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#59605c",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "lower-default",
+          "shape": "box",
+          "position": {
+            "x": 3,
+            "y": 1.0,
+            "z": -4
+          },
+          "size": {
+            "x": 6,
+            "y": 2,
+            "z": 5
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "upper-site",
+          "shape": "box",
+          "position": {
+            "x": 8,
+            "y": 1.5,
+            "z": -11
+          },
+          "size": {
+            "x": 9,
+            "y": 3,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "upper-site-stairs",
+          "shape": "stairs",
+          "position": {
+            "x": 8,
+            "y": 1.5,
+            "z": -17
+          },
+          "size": {
+            "x": 5,
+            "y": 3,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true,
+          "steps": 12
+        },
+        {
+          "id": "dish-drop",
+          "shape": "box",
+          "position": {
+            "x": -15,
+            "y": 2.0,
+            "z": -5
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 9
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry",
+          "shape": "box",
+          "position": {
+            "x": -6,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "door-left",
+          "shape": "box",
+          "position": {
+            "x": 12,
+            "y": 2.0,
+            "z": 9
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "sands-divider",
+          "shape": "box",
+          "position": {
+            "x": 16,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    },
+    {
+      "mapId": null,
+      "name": "A Door toward Sands",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": 17,
+        "y": 0,
+        "z": 11
+      },
+      "landing": {
+        "x": 8,
+        "y": 0,
+        "z": 2
+      },
+      "defender": {
+        "x": 2,
+        "y": 0,
+        "z": -1
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#59605c",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "lower-default",
+          "shape": "box",
+          "position": {
+            "x": 3,
+            "y": 1.0,
+            "z": -4
+          },
+          "size": {
+            "x": 6,
+            "y": 2,
+            "z": 5
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "upper-site",
+          "shape": "box",
+          "position": {
+            "x": 8,
+            "y": 1.5,
+            "z": -11
+          },
+          "size": {
+            "x": 9,
+            "y": 3,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "upper-site-stairs",
+          "shape": "stairs",
+          "position": {
+            "x": 8,
+            "y": 1.5,
+            "z": -17
+          },
+          "size": {
+            "x": 5,
+            "y": 3,
+            "z": 6
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true,
+          "steps": 12
+        },
+        {
+          "id": "dish-drop",
+          "shape": "box",
+          "position": {
+            "x": -15,
+            "y": 2.0,
+            "z": -5
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 9
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry",
+          "shape": "box",
+          "position": {
+            "x": -6,
+            "y": 2.0,
+            "z": 15
+          },
+          "size": {
+            "x": 2,
+            "y": 4,
+            "z": 10
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "door-left",
+          "shape": "box",
+          "position": {
+            "x": 12,
+            "y": 2.0,
+            "z": 9
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "sands-divider",
+          "shape": "box",
+          "position": {
+            "x": 16,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    }
+  ],
+  "Fracture B": [
+    {
+      "mapId": null,
+      "name": "B Main to generator",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": -8,
+        "y": 0,
+        "z": 16
+      },
+      "landing": {
+        "x": -10,
+        "y": 0,
+        "z": 2
+      },
+      "defender": {
+        "x": -11,
+        "y": 0,
+        "z": -10
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#515c5a",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "generator",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -1
+          },
+          "size": {
+            "x": 6,
+            "y": 3,
+            "z": 5
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tower",
+          "shape": "box",
+          "position": {
+            "x": 9,
+            "y": 2.0,
+            "z": -11
+          },
+          "size": {
+            "x": 9,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tower-stairs",
+          "shape": "stairs",
+          "position": {
+            "x": 9,
+            "y": 2.0,
+            "z": -19
+          },
+          "size": {
+            "x": 5,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true,
+          "steps": 16
+        },
+        {
+          "id": "arcade-left",
+          "shape": "box",
+          "position": {
+            "x": 15,
+            "y": 2.0,
+            "z": 10
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "arcade-right",
+          "shape": "box",
+          "position": {
+            "x": 14,
+            "y": 2.0,
+            "z": -2
+          },
+          "size": {
+            "x": 10,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry",
+          "shape": "box",
+          "position": {
+            "x": -13,
+            "y": 2.0,
+            "z": 13
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 12
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "canteen-cover",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -15
+          },
+          "size": {
+            "x": 6,
+            "y": 3,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ],
+      "overrides": {
+        "B Main through site to Tower": {
+          "mapId": null,
+          "name": "B Main through site to Tower",
+          "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+          "start": {
+            "x": -8,
+            "y": 0,
+            "z": 16
+          },
+          "landing": {
+            "x": 5.2,
+            "y": 4,
+            "z": -11
+          },
+          "defender": {
+            "x": -3,
+            "y": 0,
+            "z": -10
+          },
+          "blocks": [
+            {
+              "id": "ground",
+              "shape": "plane",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 48,
+                "y": 0.4,
+                "z": 50
+              },
+              "rotationY": 0,
+              "color": "#515c5a",
+              "collidable": true
+            },
+            {
+              "id": "back-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": -22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "left-wall",
+              "shape": "box",
+              "position": {
+                "x": -22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "right-wall",
+              "shape": "box",
+              "position": {
+                "x": 22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "entry-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": 22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "generator",
+              "shape": "box",
+              "position": {
+                "x": -5,
+                "y": 1.5,
+                "z": -1
+              },
+              "size": {
+                "x": 6,
+                "y": 3,
+                "z": 5
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "tower",
+              "shape": "box",
+              "position": {
+                "x": 9,
+                "y": 2.0,
+                "z": -11
+              },
+              "size": {
+                "x": 9,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "tower-stairs",
+              "shape": "stairs",
+              "position": {
+                "x": 9,
+                "y": 2.0,
+                "z": -19
+              },
+              "size": {
+                "x": 5,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true,
+              "steps": 16
+            },
+            {
+              "id": "arcade-left",
+              "shape": "box",
+              "position": {
+                "x": 15,
+                "y": 2.0,
+                "z": 10
+              },
+              "size": {
+                "x": 8,
+                "y": 4,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "arcade-right",
+              "shape": "box",
+              "position": {
+                "x": 14,
+                "y": 2.0,
+                "z": -2
+              },
+              "size": {
+                "x": 10,
+                "y": 4,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "main-entry",
+              "shape": "box",
+              "position": {
+                "x": -13,
+                "y": 2.0,
+                "z": 13
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 12
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "canteen-cover",
+              "shape": "box",
+              "position": {
+                "x": -5,
+                "y": 1.5,
+                "z": -15
+              },
+              "size": {
+                "x": 6,
+                "y": 3,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mapId": null,
+      "name": "B Arcade toward Tower",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": 18,
+        "y": 0,
+        "z": 4
+      },
+      "landing": {
+        "x": 8,
+        "y": 0,
+        "z": 1
+      },
+      "defender": {
+        "x": 9,
+        "y": 4,
+        "z": -11
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#515c5a",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "generator",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -1
+          },
+          "size": {
+            "x": 6,
+            "y": 3,
+            "z": 5
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tower",
+          "shape": "box",
+          "position": {
+            "x": 9,
+            "y": 2.0,
+            "z": -11
+          },
+          "size": {
+            "x": 9,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tower-stairs",
+          "shape": "stairs",
+          "position": {
+            "x": 9,
+            "y": 2.0,
+            "z": -19
+          },
+          "size": {
+            "x": 5,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true,
+          "steps": 16
+        },
+        {
+          "id": "arcade-left",
+          "shape": "box",
+          "position": {
+            "x": 15,
+            "y": 2.0,
+            "z": 10
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "arcade-right",
+          "shape": "box",
+          "position": {
+            "x": 14,
+            "y": 2.0,
+            "z": -2
+          },
+          "size": {
+            "x": 10,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry",
+          "shape": "box",
+          "position": {
+            "x": -13,
+            "y": 2.0,
+            "z": 13
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 12
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "canteen-cover",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -15
+          },
+          "size": {
+            "x": 6,
+            "y": 3,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ],
+      "overrides": {
+        "Arcade straight to Tower": {
+          "mapId": null,
+          "name": "Arcade straight to Tower",
+          "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+          "start": {
+            "x": 18,
+            "y": 0,
+            "z": 4
+          },
+          "landing": {
+            "x": 5.2,
+            "y": 4,
+            "z": -11
+          },
+          "defender": {
+            "x": -3,
+            "y": 0,
+            "z": -10
+          },
+          "blocks": [
+            {
+              "id": "ground",
+              "shape": "plane",
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 48,
+                "y": 0.4,
+                "z": 50
+              },
+              "rotationY": 0,
+              "color": "#515c5a",
+              "collidable": true
+            },
+            {
+              "id": "back-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": -22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "left-wall",
+              "shape": "box",
+              "position": {
+                "x": -22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "right-wall",
+              "shape": "box",
+              "position": {
+                "x": 22,
+                "y": 2.0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 45
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "entry-wall",
+              "shape": "box",
+              "position": {
+                "x": 0,
+                "y": 2.0,
+                "z": 22
+              },
+              "size": {
+                "x": 44,
+                "y": 4,
+                "z": 1
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "generator",
+              "shape": "box",
+              "position": {
+                "x": -5,
+                "y": 1.5,
+                "z": -1
+              },
+              "size": {
+                "x": 6,
+                "y": 3,
+                "z": 5
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "tower",
+              "shape": "box",
+              "position": {
+                "x": 9,
+                "y": 2.0,
+                "z": -11
+              },
+              "size": {
+                "x": 9,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "tower-stairs",
+              "shape": "stairs",
+              "position": {
+                "x": 9,
+                "y": 2.0,
+                "z": -19
+              },
+              "size": {
+                "x": 5,
+                "y": 4,
+                "z": 8
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true,
+              "steps": 16
+            },
+            {
+              "id": "arcade-left",
+              "shape": "box",
+              "position": {
+                "x": 15,
+                "y": 2.0,
+                "z": 10
+              },
+              "size": {
+                "x": 8,
+                "y": 4,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "arcade-right",
+              "shape": "box",
+              "position": {
+                "x": 14,
+                "y": 2.0,
+                "z": -2
+              },
+              "size": {
+                "x": 10,
+                "y": 4,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "main-entry",
+              "shape": "box",
+              "position": {
+                "x": -13,
+                "y": 2.0,
+                "z": 13
+              },
+              "size": {
+                "x": 1,
+                "y": 4,
+                "z": 12
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            },
+            {
+              "id": "canteen-cover",
+              "shape": "box",
+              "position": {
+                "x": -5,
+                "y": 1.5,
+                "z": -15
+              },
+              "size": {
+                "x": 6,
+                "y": 3,
+                "z": 2
+              },
+              "rotationY": 0,
+              "color": "#53636d",
+              "collidable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mapId": null,
+      "name": "B Arcade around the site-side smoke",
+      "fidelity": "Schematic practice arena. Landmark shapes, scale and routes are approximations.",
+      "start": {
+        "x": 16,
+        "y": 0,
+        "z": 6
+      },
+      "landing": {
+        "x": 2,
+        "y": 0,
+        "z": 2
+      },
+      "defender": {
+        "x": 0,
+        "y": 0,
+        "z": -10
+      },
+      "blocks": [
+        {
+          "id": "ground",
+          "shape": "plane",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 48,
+            "y": 0.4,
+            "z": 50
+          },
+          "rotationY": 0,
+          "color": "#515c5a",
+          "collidable": true
+        },
+        {
+          "id": "back-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": -22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "left-wall",
+          "shape": "box",
+          "position": {
+            "x": -22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "right-wall",
+          "shape": "box",
+          "position": {
+            "x": 22,
+            "y": 2.0,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 45
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "entry-wall",
+          "shape": "box",
+          "position": {
+            "x": 0,
+            "y": 2.0,
+            "z": 22
+          },
+          "size": {
+            "x": 44,
+            "y": 4,
+            "z": 1
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "generator",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -1
+          },
+          "size": {
+            "x": 6,
+            "y": 3,
+            "z": 5
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tower",
+          "shape": "box",
+          "position": {
+            "x": 9,
+            "y": 2.0,
+            "z": -11
+          },
+          "size": {
+            "x": 9,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "tower-stairs",
+          "shape": "stairs",
+          "position": {
+            "x": 9,
+            "y": 2.0,
+            "z": -19
+          },
+          "size": {
+            "x": 5,
+            "y": 4,
+            "z": 8
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true,
+          "steps": 16
+        },
+        {
+          "id": "arcade-left",
+          "shape": "box",
+          "position": {
+            "x": 15,
+            "y": 2.0,
+            "z": 10
+          },
+          "size": {
+            "x": 8,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "arcade-right",
+          "shape": "box",
+          "position": {
+            "x": 14,
+            "y": 2.0,
+            "z": -2
+          },
+          "size": {
+            "x": 10,
+            "y": 4,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "main-entry",
+          "shape": "box",
+          "position": {
+            "x": -13,
+            "y": 2.0,
+            "z": 13
+          },
+          "size": {
+            "x": 1,
+            "y": 4,
+            "z": 12
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        },
+        {
+          "id": "canteen-cover",
+          "shape": "box",
+          "position": {
+            "x": -5,
+            "y": 1.5,
+            "z": -15
+          },
+          "size": {
+            "x": 6,
+            "y": 3,
+            "z": 2
+          },
+          "rotationY": 0,
+          "color": "#53636d",
+          "collidable": true
+        }
+      ]
+    }
+  ],
+  "Haven A": [
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -74,
+        "y": 1.03,
+        "z": -66
+      },
+      "landing": {
+        "x": -84,
+        "y": 3.03,
+        "z": -68
+      },
+      "defender": {
+        "x": -94,
+        "y": 3,
+        "z": -70
+      },
+      "name": "A Long to front crates",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Spawn flash into Hell": {
+          "mapId": "triad",
+          "start": {
+            "x": -100,
+            "y": 3,
+            "z": -45
+          },
+          "landing": {
+            "x": -103,
+            "y": 3,
+            "z": -64
+          },
+          "defender": {
+            "x": -97,
+            "y": 3,
+            "z": -69
+          },
+          "name": "Spawn flash into Hell",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -84,
+        "y": 0.03,
+        "z": -43
+      },
+      "landing": {
+        "x": -84,
+        "y": 3,
+        "z": -55
+      },
+      "defender": {
+        "x": -91,
+        "y": 3,
+        "z": -63
+      },
+      "name": "A Short through Sewer",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Long to back site": {
+          "mapId": "triad",
+          "start": {
+            "x": -79,
+            "y": 1.91,
+            "z": -69
+          },
+          "landing": {
+            "x": -92,
+            "y": 3,
+            "z": -72
+          },
+          "defender": {
+            "x": -103,
+            "y": 3,
+            "z": -66
+          },
+          "name": "Long to back site",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -79,
+        "y": 1.91,
+        "z": -69
+      },
+      "landing": {
+        "x": -92,
+        "y": 3,
+        "z": -72
+      },
+      "defender": {
+        "x": -103,
+        "y": 3,
+        "z": -66
+      },
+      "name": "A Long toward the back of default",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Long to Heaven": {
+          "mapId": "triad",
+          "start": {
+            "x": -78,
+            "y": 1.7,
+            "z": -68
+          },
+          "landing": {
+            "x": -103,
+            "y": 9.03,
+            "z": -67
+          },
+          "defender": {
+            "x": -96,
+            "y": 3,
+            "z": -62
+          },
+          "name": "Long to Heaven",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Switch from Sewer to Long": {
+          "mapId": "triad",
+          "start": {
+            "x": -83,
+            "y": 0.03,
+            "z": -42
+          },
+          "landing": {
+            "x": -81,
+            "y": 2.35,
+            "z": -66
+          },
+          "defender": {
+            "x": -90,
+            "y": 3,
+            "z": -70
+          },
+          "name": "Switch from Sewer to Long",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Haven B": [
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -73,
+        "y": 2.11,
+        "z": -20
+      },
+      "landing": {
+        "x": -86,
+        "y": 3,
+        "z": -20
+      },
+      "defender": {
+        "x": -96,
+        "y": 3,
+        "z": -28
+      },
+      "name": "Mid Courtyard through B Main",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Back of B": {
+          "mapId": "triad",
+          "start": {
+            "x": -78,
+            "y": 2.98,
+            "z": -20
+          },
+          "landing": {
+            "x": -98,
+            "y": 3,
+            "z": -20
+          },
+          "defender": {
+            "x": -106,
+            "y": 3,
+            "z": -22
+          },
+          "name": "Back of B",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -78,
+        "y": 2.97,
+        "z": -18
+      },
+      "landing": {
+        "x": -91,
+        "y": 3,
+        "z": -16
+      },
+      "defender": {
+        "x": -96,
+        "y": 3,
+        "z": -15
+      },
+      "name": "B Main around the other face of the stack",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Elevated B off-angle": {
+          "mapId": "triad",
+          "start": {
+            "x": -78,
+            "y": 2.98,
+            "z": -20
+          },
+          "landing": {
+            "x": -93,
+            "y": 7,
+            "z": -19
+          },
+          "defender": {
+            "x": -102,
+            "y": 3,
+            "z": -24
+          },
+          "name": "Elevated B off-angle",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -102,
+        "y": 3,
+        "z": -41
+      },
+      "landing": {
+        "x": -96,
+        "y": 3,
+        "z": -24
+      },
+      "defender": {
+        "x": -92,
+        "y": 3,
+        "z": -19
+      },
+      "name": "A Link split onto B",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Haven C": [
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -69,
+        "y": 1.07,
+        "z": 28
+      },
+      "landing": {
+        "x": -85,
+        "y": 2,
+        "z": 30
+      },
+      "defender": {
+        "x": -95,
+        "y": 3.95,
+        "z": 35
+      },
+      "name": "C Long to default",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -87,
+        "y": 3,
+        "z": -1
+      },
+      "landing": {
+        "x": -92,
+        "y": 4.05,
+        "z": 12
+      },
+      "defender": {
+        "x": -88,
+        "y": 2,
+        "z": 22
+      },
+      "name": "Garage through C Window and the connector",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Default landing": {
+          "mapId": "triad",
+          "start": {
+            "x": -69,
+            "y": 1.07,
+            "z": 28
+          },
+          "landing": {
+            "x": -85,
+            "y": 2,
+            "z": 30
+          },
+          "defender": {
+            "x": -95,
+            "y": 3.95,
+            "z": 35
+          },
+          "name": "Default landing",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Elevated back-site dash": {
+          "mapId": "triad",
+          "start": {
+            "x": -79,
+            "y": 2,
+            "z": 33
+          },
+          "landing": {
+            "x": -93,
+            "y": 6.02,
+            "z": 24
+          },
+          "defender": {
+            "x": -104,
+            "y": 2,
+            "z": 15
+          },
+          "name": "Elevated back-site dash",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Elevated box landing": {
+          "mapId": "triad",
+          "start": {
+            "x": -79,
+            "y": 2,
+            "z": 33
+          },
+          "landing": {
+            "x": -93,
+            "y": 6.02,
+            "z": 24
+          },
+          "defender": {
+            "x": -97,
+            "y": 2.03,
+            "z": 34
+          },
+          "name": "Elevated box landing",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "triad",
+      "start": {
+        "x": -79,
+        "y": 2,
+        "z": 33
+      },
+      "landing": {
+        "x": -95,
+        "y": 2,
+        "z": 23
+      },
+      "defender": {
+        "x": -106,
+        "y": 2,
+        "z": 15
+      },
+      "name": "C Long toward platform",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Box-top flash": {
+          "mapId": "triad",
+          "start": {
+            "x": -79,
+            "y": 2,
+            "z": 33
+          },
+          "landing": {
+            "x": -93,
+            "y": 6.02,
+            "z": 24
+          },
+          "defender": {
+            "x": -98,
+            "y": 2,
+            "z": 19
+          },
+          "name": "Box-top flash",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        },
+        "Box off-angle": {
+          "mapId": "triad",
+          "start": {
+            "x": -79,
+            "y": 2,
+            "z": 33
+          },
+          "landing": {
+            "x": -93,
+            "y": 6.02,
+            "z": 24
+          },
+          "defender": {
+            "x": -99,
+            "y": 2.03,
+            "z": 34
+          },
+          "name": "Box off-angle",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Icebox A": [
+    {
+      "mapId": "port",
+      "start": {
+        "x": -3,
+        "y": 5.94,
+        "z": 72
+      },
+      "landing": {
+        "x": 10,
+        "y": 5.75,
+        "z": 70
+      },
+      "defender": {
+        "x": 19,
+        "y": 5.5,
+        "z": 63
+      },
+      "name": "A Belt on the high approach",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Rafter-to-rope crossing": {
+          "mapId": "port",
+          "start": {
+            "x": 42,
+            "y": 5,
+            "z": 63
+          },
+          "landing": {
+            "x": 28,
+            "y": 5.5,
+            "z": 69
+          },
+          "defender": {
+            "x": 19,
+            "y": 5.5,
+            "z": 66
+          },
+          "name": "Rafter-to-rope crossing",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "port",
+      "start": {
+        "x": 4,
+        "y": 1,
+        "z": 61
+      },
+      "landing": {
+        "x": 22,
+        "y": 1,
+        "z": 62
+      },
+      "defender": {
+        "x": 33,
+        "y": 1.94,
+        "z": 62
+      },
+      "name": "A Main through lower Maze",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "port",
+      "start": {
+        "x": 5,
+        "y": 1,
+        "z": 63
+      },
+      "landing": {
+        "x": 21,
+        "y": 4.5,
+        "z": 68
+      },
+      "defender": {
+        "x": 33,
+        "y": 4.49,
+        "z": 70
+      },
+      "name": "A Pipes toward the planting side of site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Icebox B": [
+    {
+      "mapId": "port",
+      "start": {
+        "x": -7,
+        "y": 1,
+        "z": 0
+      },
+      "landing": {
+        "x": -4,
+        "y": 1,
+        "z": -12
+      },
+      "defender": {
+        "x": -6,
+        "y": 1.03,
+        "z": -27
+      },
+      "name": "B Green to the near face of Yellow",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "port",
+      "start": {
+        "x": -8,
+        "y": 1,
+        "z": -6
+      },
+      "landing": {
+        "x": 1,
+        "y": 0.88,
+        "z": -27
+      },
+      "defender": {
+        "x": 14,
+        "y": 0.93,
+        "z": -24
+      },
+      "name": "B Green around the far face of Yellow",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "port",
+      "start": {
+        "x": 28,
+        "y": 4.81,
+        "z": 18
+      },
+      "landing": {
+        "x": 17,
+        "y": 0.94,
+        "z": 2
+      },
+      "defender": {
+        "x": 28,
+        "y": 0.94,
+        "z": -6
+      },
+      "name": "Mid through Tube and Kitchen toward Orange",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Lotus A": [
+    {
+      "mapId": "jam",
+      "start": {
+        "x": 34,
+        "y": 3.02,
+        "z": -43
+      },
+      "landing": {
+        "x": 45,
+        "y": 3.02,
+        "z": -47
+      },
+      "defender": {
+        "x": 46,
+        "y": 3.02,
+        "z": -59
+      },
+      "name": "A Root across Rubble",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "On top of Rubble": {
+          "mapId": "jam",
+          "start": {
+            "x": 34,
+            "y": 3.02,
+            "z": -43
+          },
+          "landing": {
+            "x": 49,
+            "y": 6.54,
+            "z": -44
+          },
+          "defender": {
+            "x": 47,
+            "y": 3.02,
+            "z": -57
+          },
+          "name": "On top of Rubble",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "jam",
+      "start": {
+        "x": 53,
+        "y": 3.02,
+        "z": -56
+      },
+      "landing": {
+        "x": 56,
+        "y": 3.02,
+        "z": -69
+      },
+      "defender": {
+        "x": 57,
+        "y": 3.02,
+        "z": -76
+      },
+      "name": "A Tree through the rotating door",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "From Main after clearing Rubble": {
+          "mapId": "jam",
+          "start": {
+            "x": 42,
+            "y": 3.02,
+            "z": -61
+          },
+          "landing": {
+            "x": 48,
+            "y": 3.02,
+            "z": -73
+          },
+          "defender": {
+            "x": 52,
+            "y": 3.02,
+            "z": -84
+          },
+          "name": "From Main after clearing Rubble",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "jam",
+      "start": {
+        "x": 42,
+        "y": 3.02,
+        "z": -61
+      },
+      "landing": {
+        "x": 48,
+        "y": 3.02,
+        "z": -73
+      },
+      "defender": {
+        "x": 52,
+        "y": 3.02,
+        "z": -84
+      },
+      "name": "A Main onto site beside Hut",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Lotus B": [
+    {
+      "mapId": "jam",
+      "start": {
+        "x": 6,
+        "y": 2.03,
+        "z": -40
+      },
+      "landing": {
+        "x": -2,
+        "y": 2.03,
+        "z": -55
+      },
+      "defender": {
+        "x": 6,
+        "y": 0.03,
+        "z": -65
+      },
+      "name": "B Pillars through B Main",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "jam",
+      "start": {
+        "x": 24,
+        "y": 3,
+        "z": -60
+      },
+      "landing": {
+        "x": 14,
+        "y": 2.03,
+        "z": -60
+      },
+      "defender": {
+        "x": 6,
+        "y": 0.01,
+        "z": -66
+      },
+      "name": "A Link through the breakable doorway toward B",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "jam",
+      "start": {
+        "x": -1,
+        "y": 2.03,
+        "z": -52
+      },
+      "landing": {
+        "x": 7,
+        "y": 0.01,
+        "z": -66
+      },
+      "defender": {
+        "x": 11,
+        "y": 2.03,
+        "z": -70
+      },
+      "name": "B Main toward the far side of the pit",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Lotus C": [
+    {
+      "mapId": "jam",
+      "start": {
+        "x": -19,
+        "y": 1.5,
+        "z": -42
+      },
+      "landing": {
+        "x": -36,
+        "y": 1.02,
+        "z": -53
+      },
+      "defender": {
+        "x": -47,
+        "y": 1,
+        "z": -56
+      },
+      "name": "C Mound through Main to Bend",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "jam",
+      "start": {
+        "x": -32,
+        "y": 1.42,
+        "z": -53
+      },
+      "landing": {
+        "x": -48,
+        "y": 2.57,
+        "z": -60
+      },
+      "defender": {
+        "x": -43,
+        "y": 3.04,
+        "z": -71
+      },
+      "name": "C Main around Bend onto site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Back Bend": {
+          "mapId": "jam",
+          "start": {
+            "x": -32,
+            "y": 1.42,
+            "z": -52
+          },
+          "landing": {
+            "x": -49,
+            "y": 4.99,
+            "z": -53
+          },
+          "defender": {
+            "x": -41,
+            "y": 3.04,
+            "z": -65
+          },
+          "name": "Back Bend",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "jam",
+      "start": {
+        "x": -14,
+        "y": 2,
+        "z": -74
+      },
+      "landing": {
+        "x": -26,
+        "y": 1,
+        "z": -66
+      },
+      "defender": {
+        "x": -41,
+        "y": 3.04,
+        "z": -66
+      },
+      "name": "B through C Link toward C",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Defender-spawn exit": {
+          "mapId": "jam",
+          "start": {
+            "x": -42,
+            "y": 2.93,
+            "z": -61
+          },
+          "landing": {
+            "x": -43,
+            "y": 3,
+            "z": -77
+          },
+          "defender": {
+            "x": -31,
+            "y": 3,
+            "z": -83
+          },
+          "name": "Defender-spawn exit",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Pearl A": [
+    {
+      "mapId": "pitt",
+      "start": {
+        "x": 47,
+        "y": 4.91,
+        "z": -58
+      },
+      "landing": {
+        "x": 47,
+        "y": 3,
+        "z": -71
+      },
+      "defender": {
+        "x": 50,
+        "y": 3,
+        "z": -82
+      },
+      "name": "A Main to the first site cover",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "pitt",
+      "start": {
+        "x": 51,
+        "y": 3,
+        "z": -66
+      },
+      "landing": {
+        "x": 55,
+        "y": 2,
+        "z": -77
+      },
+      "defender": {
+        "x": 50,
+        "y": 2.5,
+        "z": -87
+      },
+      "name": "A Main toward Dugout",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Dugout ultimate": {
+          "mapId": "pitt",
+          "start": {
+            "x": 51,
+            "y": 3,
+            "z": -66
+          },
+          "landing": {
+            "x": 55,
+            "y": 2,
+            "z": -77
+          },
+          "defender": {
+            "x": 50,
+            "y": 2.5,
+            "z": -87
+          },
+          "name": "Dugout ultimate",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "pitt",
+      "start": {
+        "x": 27,
+        "y": 5.5,
+        "z": -59
+      },
+      "landing": {
+        "x": 33,
+        "y": 4.5,
+        "z": -72
+      },
+      "defender": {
+        "x": 42,
+        "y": 3,
+        "z": -77
+      },
+      "name": "Mid through Art and A Link",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Flower pressure": {
+          "mapId": "pitt",
+          "start": {
+            "x": 47,
+            "y": 3.59,
+            "z": -62
+          },
+          "landing": {
+            "x": 48,
+            "y": 3,
+            "z": -80
+          },
+          "defender": {
+            "x": 36,
+            "y": 3,
+            "z": -87
+          },
+          "name": "Flower pressure",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    }
+  ],
+  "Pearl B": [
+    {
+      "mapId": "pitt",
+      "start": {
+        "x": -48,
+        "y": 2.5,
+        "z": -43
+      },
+      "landing": {
+        "x": -46,
+        "y": 2.5,
+        "z": -58
+      },
+      "defender": {
+        "x": -42,
+        "y": 2.5,
+        "z": -70
+      },
+      "name": "B Ramp down B Main",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "pitt",
+      "start": {
+        "x": -51,
+        "y": 2.5,
+        "z": -55
+      },
+      "landing": {
+        "x": -52,
+        "y": 2.5,
+        "z": -68
+      },
+      "defender": {
+        "x": -45,
+        "y": 2.5,
+        "z": -77
+      },
+      "name": "B Main past the panel toward Hall",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "pitt",
+      "start": {
+        "x": -24,
+        "y": 3.5,
+        "z": -53
+      },
+      "landing": {
+        "x": -32,
+        "y": 2.5,
+        "z": -61
+      },
+      "defender": {
+        "x": -41,
+        "y": 2.5,
+        "z": -68
+      },
+      "name": "Mid through B Link",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Split A": [
+    {
+      "mapId": "bonsai",
+      "start": {
+        "x": -44,
+        "y": 2,
+        "z": -63
+      },
+      "landing": {
+        "x": -59,
+        "y": 1,
+        "z": -65
+      },
+      "defender": {
+        "x": -70,
+        "y": 0.48,
+        "z": -69
+      },
+      "name": "A Main to front site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "bonsai",
+      "start": {
+        "x": -49,
+        "y": 6.21,
+        "z": -43
+      },
+      "landing": {
+        "x": -63,
+        "y": 6.45,
+        "z": -49
+      },
+      "defender": {
+        "x": -71,
+        "y": 5.64,
+        "z": -54
+      },
+      "name": "A Ramps through Tower",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "High approach through Vents": {
+          "mapId": "bonsai",
+          "start": {
+            "x": -53,
+            "y": 6.5,
+            "z": -31
+          },
+          "landing": {
+            "x": -63,
+            "y": 6.45,
+            "z": -47
+          },
+          "defender": {
+            "x": -71,
+            "y": 5.5,
+            "z": -55
+          },
+          "name": "High approach through Vents",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "bonsai",
+      "start": {
+        "x": -50,
+        "y": 2,
+        "z": -64
+      },
+      "landing": {
+        "x": -67,
+        "y": 1,
+        "z": -61
+      },
+      "defender": {
+        "x": -83,
+        "y": 2,
+        "z": -61
+      },
+      "name": "A Main around the Screens side",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Split B": [
+    {
+      "mapId": "bonsai",
+      "start": {
+        "x": -42,
+        "y": 3,
+        "z": 24
+      },
+      "landing": {
+        "x": -53,
+        "y": 3,
+        "z": 23
+      },
+      "defender": {
+        "x": -62,
+        "y": 3,
+        "z": 27
+      },
+      "name": "B Garage to the first site box",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "bonsai",
+      "start": {
+        "x": -50,
+        "y": 8,
+        "z": -11
+      },
+      "landing": {
+        "x": -55,
+        "y": 9,
+        "z": 1
+      },
+      "defender": {
+        "x": -60,
+        "y": 9.08,
+        "z": 7
+      },
+      "name": "Mid through Mail and B Tower",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Blaze crossing into the Heaven fight": {
+          "mapId": "bonsai",
+          "start": {
+            "x": -45,
+            "y": 3,
+            "z": 24
+          },
+          "landing": {
+            "x": -54,
+            "y": 3,
+            "z": 18
+          },
+          "defender": {
+            "x": -62,
+            "y": 9.08,
+            "z": 7
+          },
+          "name": "Blaze crossing into the Heaven fight",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "bonsai",
+      "start": {
+        "x": -44,
+        "y": 3,
+        "z": 27
+      },
+      "landing": {
+        "x": -64,
+        "y": 3,
+        "z": 29
+      },
+      "defender": {
+        "x": -73,
+        "y": 3,
+        "z": 32
+      },
+      "name": "B Garage to Back",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Summit A": [
+    {
+      "mapId": "plummet",
+      "start": {
+        "x": 87,
+        "y": 1,
+        "z": -59
+      },
+      "landing": {
+        "x": 98,
+        "y": 1,
+        "z": -75
+      },
+      "defender": {
+        "x": 106,
+        "y": 1,
+        "z": -82
+      },
+      "name": "A Main toward Garden",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "plummet",
+      "start": {
+        "x": 92,
+        "y": 1,
+        "z": -68
+      },
+      "landing": {
+        "x": 107,
+        "y": 1,
+        "z": -72
+      },
+      "defender": {
+        "x": 117,
+        "y": 1,
+        "z": -73
+      },
+      "name": "A Main to the first site cover",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "plummet",
+      "start": {
+        "x": 82,
+        "y": 1.98,
+        "z": -83
+      },
+      "landing": {
+        "x": 96,
+        "y": 1,
+        "z": -84
+      },
+      "defender": {
+        "x": 111,
+        "y": 1,
+        "z": -82
+      },
+      "name": "A Link split onto A",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Summit B": [
+    {
+      "mapId": "plummet",
+      "start": {
+        "x": 18,
+        "y": 1,
+        "z": -68
+      },
+      "landing": {
+        "x": 15,
+        "y": 1,
+        "z": -79
+      },
+      "defender": {
+        "x": 10,
+        "y": 1,
+        "z": -87
+      },
+      "name": "B Main onto front site",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "plummet",
+      "start": {
+        "x": 19,
+        "y": 1,
+        "z": -75
+      },
+      "landing": {
+        "x": 24,
+        "y": 1,
+        "z": -81
+      },
+      "defender": {
+        "x": 31,
+        "y": 0.98,
+        "z": -81
+      },
+      "name": "B Main toward the Link side",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Link flash entry": {
+          "mapId": "plummet",
+          "start": {
+            "x": 37,
+            "y": 1,
+            "z": -76
+          },
+          "landing": {
+            "x": 27,
+            "y": 1,
+            "z": -81
+          },
+          "defender": {
+            "x": 18,
+            "y": 1,
+            "z": -81
+          },
+          "name": "Link flash entry",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "plummet",
+      "start": {
+        "x": 15,
+        "y": 1,
+        "z": -74
+      },
+      "landing": {
+        "x": 12,
+        "y": 1,
+        "z": -88
+      },
+      "defender": {
+        "x": 13,
+        "y": 5.5,
+        "z": -99
+      },
+      "name": "B Main toward the back-site lane",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Sunset A": [
+    {
+      "mapId": "juliett",
+      "start": {
+        "x": 24,
+        "y": 1,
+        "z": 2
+      },
+      "landing": {
+        "x": 32,
+        "y": 1,
+        "z": -4
+      },
+      "defender": {
+        "x": 43,
+        "y": 1,
+        "z": -5
+      },
+      "name": "A Main to the first box",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Elbow to default": {
+          "mapId": "juliett",
+          "start": {
+            "x": 42,
+            "y": 1,
+            "z": -2
+          },
+          "landing": {
+            "x": 45,
+            "y": 1,
+            "z": -11
+          },
+          "defender": {
+            "x": 37,
+            "y": 1,
+            "z": -15
+          },
+          "name": "Elbow to default",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "juliett",
+      "start": {
+        "x": 42,
+        "y": 1,
+        "z": -2
+      },
+      "landing": {
+        "x": 45,
+        "y": 1,
+        "z": -11
+      },
+      "defender": {
+        "x": 37,
+        "y": 1,
+        "z": -15
+      },
+      "name": "A Elbow onto default",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Elbow to box top": {
+          "mapId": "juliett",
+          "start": {
+            "x": 42,
+            "y": 1,
+            "z": -2
+          },
+          "landing": {
+            "x": 42,
+            "y": 3.5,
+            "z": -14
+          },
+          "defender": {
+            "x": 35,
+            "y": 1,
+            "z": -17
+          },
+          "name": "Elbow to box top",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "juliett",
+      "start": {
+        "x": 28,
+        "y": 1,
+        "z": -1
+      },
+      "landing": {
+        "x": 34,
+        "y": 1,
+        "z": -12
+      },
+      "defender": {
+        "x": 35,
+        "y": 1,
+        "z": -22
+      },
+      "name": "A Main toward A Link",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ],
+  "Sunset B": [
+    {
+      "mapId": "juliett",
+      "start": {
+        "x": -51,
+        "y": 2,
+        "z": 19
+      },
+      "landing": {
+        "x": -57,
+        "y": 2,
+        "z": 5
+      },
+      "defender": {
+        "x": -56,
+        "y": 2,
+        "z": 0
+      },
+      "name": "B Main to the close site corner",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    },
+    {
+      "mapId": "juliett",
+      "start": {
+        "x": -32,
+        "y": 2,
+        "z": 1
+      },
+      "landing": {
+        "x": -43,
+        "y": 2,
+        "z": 4
+      },
+      "defender": {
+        "x": -53,
+        "y": 2,
+        "z": 7
+      },
+      "name": "Mid through Market",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision.",
+      "overrides": {
+        "Default dash": {
+          "mapId": "juliett",
+          "start": {
+            "x": -51,
+            "y": 2,
+            "z": 19
+          },
+          "landing": {
+            "x": -57,
+            "y": 2,
+            "z": 5
+          },
+          "defender": {
+            "x": -56,
+            "y": 2,
+            "z": 0
+          },
+          "name": "Default dash",
+          "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+        }
+      }
+    },
+    {
+      "mapId": "juliett",
+      "start": {
+        "x": -56,
+        "y": 2,
+        "z": 13
+      },
+      "landing": {
+        "x": -54,
+        "y": 2,
+        "z": -1
+      },
+      "defender": {
+        "x": -50,
+        "y": 2.97,
+        "z": -15
+      },
+      "name": "B Main toward Boba",
+      "fidelity": "Approximate route on bundled map. Standing surfaces and landing-to-defender sightline checked against trainer collision."
+    }
+  ]
+}
