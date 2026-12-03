@@ -62,6 +62,9 @@
 .es-rename-box button { height: 30px; padding: 0 12px; border: 0; background: #ff4655; color: #fff; font: 800 12px/1 Arial, sans-serif; letter-spacing: .08em; cursor: pointer; }
 .es-rename-box button:disabled { opacity: .5; }
 .es-rename-msg { flex-basis: 100%; color: #ff8a93; font: 12px/1.3 Arial, sans-serif; }
+.es-spot-pool{display:flex;align-items:center;gap:5px;position:relative;z-index:5;flex-wrap:wrap;color:#ced3d9;font:600 11px/1.35 Arial,sans-serif;margin:5px 0}
+.es-spot-pool select{max-width:100%;padding:3px;background:#171b21;color:#fff;border:1px solid #555c66;font:inherit}
+.es-spot-pool small{color:#a6b0bd;font-size:10px}
 .es-rename-msg:empty { display: none; }
 .es-new-tag { position: absolute; top: 10px; left: 10px; z-index: 7; pointer-events: none; padding: 4px 9px 3px;
   background: #ff4655; color: #fff; font: 800 11px/1 Arial, sans-serif; letter-spacing: .12em;
@@ -232,7 +235,50 @@
   let artTop = null;
   const onScreen = (el) => (el.checkVisibility ? el.checkVisibility({ contentVisibilityAuto: true }) : true);
 
+  function paintSpotPool(card, code, state) {
+    let label = card.querySelector(".es-spot-pool");
+    const info = state?.spotPool;
+    if (!info) { label?.remove(); return; }
+    const host = card.querySelector(".al-wk-body");
+    if (!host) return;
+    if (label?.dataset.code !== code) { label?.remove(); label = null; }
+    if (!label) {
+      label = document.createElement("label");
+      label.className = "es-spot-pool"; label.dataset.code = code;
+      label.append(document.createTextNode("Spot pool "));
+      const choice = document.createElement("select");
+      choice.setAttribute("aria-label", "Spot pool layout");
+      for (const [value,text] of [["default","Drill default"],["fixed","Fixed authored spots"],["draw","Draw new layout"],["repeat","Repeat saved layout"]]) {
+        const option = document.createElement("option"); option.value = value; option.textContent = text; choice.append(option);
+      }
+      const status = document.createElement("small"); status.setAttribute("aria-live","polite");
+      label.append(choice,status);
+      for (const type of ["pointerdown","click","keydown"]) label.addEventListener(type,e=>e.stopPropagation());
+      choice.addEventListener("change",async()=>{
+        choice.disabled = true; status.textContent = "Saving…";
+        try {
+          const params = new URLSearchParams({code,action:choice.value});
+          const response = await fetch("/api/local/spot-pool?"+params,{method:"POST",headers:{"X-Aim-Local":"1"}});
+          if (!response.ok) throw Error("Unable to save layout.");
+          const data = await response.json(); if(data.error) throw Error(data.error);
+          const current = cards.get(code); if(current) current.spotPool = data;
+          choice.disabled = false; sync();
+        } catch(err) { choice.disabled = false; choice.value = cards.get(code)?.spotPool?.mode ?? "default"; status.textContent=err.message; }
+      });
+      host.append(label);
+    }
+    const choice = label.querySelector("select");
+    if (choice.disabled) return;
+    choice.options[3].disabled = !info.hasSaved;
+    if (choice.value !== info.mode) choice.value = info.mode;
+    const runs = runsFor(code).filter(run => ((run.sceneHash || "").match(/-layout-([a-f0-9]{12})/)?.[1] ?? null) === info.layoutId);
+    const status = label.querySelector("small");
+    const summary = (info.layoutId ? info.layoutId.slice(0,6)+" · " : "") + runs.length + (runs.length===1?" run":" runs");
+    if(status.textContent!==summary) status.textContent=summary;
+  }
+
   function paint(card, code) {
+    paintSpotPool(card,code,cards.get(code));
     const state = cards.get(code);
     if (!state || !state.eligible || !ranks) {
       if (card.classList.contains("es-rank")) { card.classList.remove("es-rank"); card.querySelector(".es-rank-hero")?.remove(); }

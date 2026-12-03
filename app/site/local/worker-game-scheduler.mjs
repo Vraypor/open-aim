@@ -34,6 +34,7 @@ export function createWorkerScheduler({raf,cancelRaf,channel=new MessageChannel(
  };
  channel.port1.onmessage=({data:id})=>fire(id);
  function schedule(callback,delay=0,displayFrame=true){
+  if (displayFrame && globalThis.__entryBackgroundFps) delay=Math.max(delay,1000/globalThis.__entryBackgroundFps-(now()-lastFinished));
   const id=++sequence,item={callback,frame:null,timer:null,watchdog:null,queuedAt:now(),displayFrame,expectedRefreshMs:refreshMs,requestedDelayMs:delay,delayTimerLateMs:0};pending.set(id,item);
   const enqueue=()=>{item.timer=null;if(delay>0)item.delayTimerLateMs=Math.max(0,now()-item.queuedAt-delay);if(!pending.has(id))return;if(paced&&displayFrame){
    item.frame=raf(at=>fire(id,at));

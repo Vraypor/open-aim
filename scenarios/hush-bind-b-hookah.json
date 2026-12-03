@@ -1,0 +1,170 @@
+{
+  "item": {
+    "name": "Hush | Bind B Hookah",
+    "shareCode": "6aa70359381d7bab",
+    "sceneKey": "set-6aa70359381d7bab",
+    "description": "Enter Bind B from Hookah as Hush against Killjoy. Keep your follower tradable through the crossing, or hold the window while Long takes Garden.",
+    "createTime": "2026-12-03 00:00:00",
+    "updateTime": "2026-12-03 00:00:00",
+    "playCount": 0,
+    "mapId": "duality",
+    "type": "moment",
+    "sort": 1,
+    "featured": true,
+    "status": 1,
+    "parSeconds": 12,
+    "docBytes": 1423
+  },
+  "scene": {
+    "name": "Hush | Bind B Hookah",
+    "shareCode": "6aa70359381d7bab",
+    "sceneKey": "set-6aa70359381d7bab",
+    "description": "Enter Bind B from Hookah as Hush against Killjoy. Keep your follower tradable through the crossing, or hold the window while Long takes Garden.",
+    "createTime": "2026-12-03 00:00:00",
+    "updateTime": "2026-12-03 00:00:00",
+    "playCount": 0,
+    "authorNickname": "Local",
+    "authorUid": "local",
+    "blockCount": 0,
+    "schemaVersion": 2,
+    "docBytes": 1423,
+    "sceneHash": "907df7b647f6f9bd",
+    "doc": {
+      "schemaVersion": 2,
+      "meta": {
+        "id": "hush-bind-hookah",
+        "name": "Hush | Bind B Hookah",
+        "seed": 717223,
+        "createdAt": 0
+      },
+      "environment": {
+        "skyColor": "#111820",
+        "fogNear": 14,
+        "fogFar": 33,
+        "ambientIntensity": 2,
+        "keyLightIntensity": 3,
+        "fogEnabled": false,
+        "map": "duality"
+      },
+      "blocks": [],
+      "playerSpawn": {
+        "position": {
+          "x": -45,
+          "y": 5.05,
+          "z": -99.5
+        },
+        "yaw": -0.08
+      },
+      "spawners": [
+        {
+          "id": "spawn-killjoy",
+          "name": "Killjoy",
+          "kind": "area",
+          "actorTemplateId": "killjoy",
+          "position": {
+            "x": -43.8,
+            "y": 3.05,
+            "z": -114
+          },
+          "size": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotationY": 0,
+          "faceTarget": true,
+          "groundSnap": false,
+          "maxAlive": 1,
+          "spawnDelay": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "spawn-trader",
+          "name": "Follower",
+          "kind": "area",
+          "actorTemplateId": "trader",
+          "position": {
+            "x": -45.8,
+            "y": 5.04,
+            "z": -97
+          },
+          "size": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotationY": 0,
+          "faceTarget": true,
+          "groundSnap": false,
+          "maxAlive": 1,
+          "spawnDelay": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "killjoy",
+          "name": "Killjoy",
+          "body": {
+            "shape": "humanoid",
+            "headSize": 1,
+            "bodyWidth": 0.44,
+            "bodyHeight": 0,
+            "weapon": "vandal",
+            "look": "killjoy"
+          },
+          "color": "#e7b541",
+          "behaviors": [
+            {
+              "kind": "respawn",
+              "delay": [
+                0.4,
+                0.9
+              ],
+              "mode": "never"
+            }
+          ],
+          "health": 150
+        },
+        {
+          "id": "trader",
+          "name": "Follower",
+          "body": {
+            "shape": "humanoid",
+            "headSize": 1,
+            "bodyWidth": 0.44,
+            "bodyHeight": 0,
+            "weapon": "vandal",
+            "look": "sage"
+          },
+          "color": "#70e8cb",
+          "behaviors": [
+            {
+              "kind": "respawn",
+              "delay": [
+                0.4,
+                0.9
+              ],
+              "mode": "never"
+            }
+          ],
+          "health": 150
+        }
+      ],
+      "rules": {
+        "duration": 180,
+        "scoring": "clicking",
+        "weapon": "vandal",
+        "playerMovable": true,
+        "fireMode": "hold",
+        "moment": {
+          "parSeconds": 12
+        }
+      }
+    }
+  }
+}

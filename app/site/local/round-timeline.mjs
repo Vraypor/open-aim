@@ -7,6 +7,7 @@
 // allocated per tick, and nothing is written to disk. The previous round is dropped
 // when the next one starts.
 
+import {precisionReview} from './precision-review.mjs';
 const SAMPLE_TICKS = 13;          // 128 ticks/s / 13 = ~9.8 samples per second
 
 function growFloat(array, need) {
@@ -47,7 +48,7 @@ function createCapture() {
     const actors = snapshot.actors;
     for (let i = 0; i < actors.length; i += 1) {
       const a = actors[i];
-      if (!a.alive || !a.visible || !a.position) continue;
+      if (!a.alive || !a.visible || !a.position || (snapshot.hookah && a.templateId === 'trader')) continue;
       enemies = growFloat(enemies, (enemyRows + 1) * 3);
       enemies[enemyRows * 3] = a.id;
       enemies[enemyRows * 3 + 1] = a.position.x;
@@ -61,6 +62,7 @@ function createCapture() {
   return {
     // The round's first running tick.
     reset() {
+      precisionReview.reset();
       samples = 0; enemyRows = 0; killCount = 0; shotCount = 0;
       firstTick = -1; lastTick = -1; countdown = 0; active = true;
     },
@@ -68,6 +70,7 @@ function createCapture() {
     // After every simulated tick of a live round, with its snapshot and events.
     tick(snapshot, events) {
       if (!active) return;
+      if (snapshot.hookah && snapshot.tick < lastTick) this.reset();
       if (firstTick < 0) firstTick = snapshot.tick;
       lastTick = snapshot.tick;
       for (let i = 0; i < events.length; i += 1) {
@@ -77,6 +80,7 @@ function createCapture() {
           shots[shotCount++] = snapshot.tick;
         } else if (e.kind === 'kill') {
           const actor = snapshot.actors.find(a => a.id === e.actorId);
+          if (snapshot.hookah && actor?.templateId === 'trader') continue;
           kills = growFloat(kills, (killCount + 1) * 4);
           kills[killCount * 4] = snapshot.tick;
           kills[killCount * 4 + 1] = e.actorId;
@@ -87,6 +91,7 @@ function createCapture() {
       }
       if (countdown <= 0) { sample(snapshot); countdown = SAMPLE_TICKS; }
       countdown -= 1;
+      return precisionReview.drain(events);
     },
 
     // The round ended normally. Returns compact copies sized to what was used.
@@ -94,9 +99,10 @@ function createCapture() {
       if (!active) return null;
       active = false;
       if (snapshot && snapshot.tick !== sampleTick[samples - 1]) sample(snapshot);
-      if (samples < 2) return null;
+      const precision = precisionReview.finish(tickSeconds);
+      if (samples === 0) return null;
       return {
-        version: 1,
+        version: 1, precision,
         tickSeconds,
         firstTick,
         lastTick: snapshot?.tick ?? lastTick,
@@ -110,7 +116,7 @@ function createCapture() {
     },
 
     // The round was abandoned (restart, quit, new scene).
-    cancel() { active = false; },
+    cancel() { active = false; precisionReview.cancel(); },
   };
 }
 

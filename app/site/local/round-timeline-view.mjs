@@ -3,6 +3,9 @@
 // so everything drawn here lines up with the map, the route and the numbered targets.
 // Only the round that just finished is shown; nothing is saved.
 
+import {reviewPractice} from './practice-panel.mjs';
+
+import {presentPrecision} from './precision-review-view.mjs';
 const SVG = 'http://www.w3.org/2000/svg';
 const ACCENT = '#ff4655';
 const ROUTE = 'rgb(126, 208, 245)';
@@ -54,6 +57,9 @@ let current = null;
 function receive(data) {
   if (!data || data.version !== 1) return;
   latest = data;
+  presentPrecision(data,tick => current?.state.data===data && current.seekTick(tick));
+  reviewPractice(data);
+  window.dispatchEvent(new CustomEvent("aim-round-review", {detail:data}));
 }
 
 // The map's route ends where the player finished the round; so does this timeline.
@@ -302,7 +308,7 @@ function createView(card, mapEl) {
 
   function dispose() { pause(); document.removeEventListener('visibilitychange', onHidden); document.removeEventListener('click', onPick, true); svg.remove(); bar.remove(); }
 
-  return { state, setData, setMap, show, draw, dispose };
+  return { state, setData, setMap, show, draw, dispose, seekTick(tick){pause();seek((tick-state.data.firstTick)*state.data.tickSeconds);} };
 }
 
 const view = {

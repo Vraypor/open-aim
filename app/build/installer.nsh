@@ -65,9 +65,7 @@
     ${AndIf} $aimRemoveData == ${BST_CHECKED}
       ; Electron profiles belong to the current user, even for all-users installs.
       SetShellVarContext current
-      RMDir /r "$APPDATA\AimTrainer"
-      RMDir /r "$APPDATA\aim-trainer"
-      RMDir /r "$APPDATA\AimTrainer-Backups"
+      RMDir /r "$APPDATA\OpenVaimEntryLab"
       ${If} $installMode == "all"
         SetShellVarContext all
       ${EndIf}

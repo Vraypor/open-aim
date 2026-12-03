@@ -1,9 +1,9 @@
 {
   "name": "aim-trainer",
-  "productName": "openVaim",
+  "productName": "openVaim Entry Lab",
   "version": "1.4.3",
   "description": "Offline desktop version of the open-aim trainer",
-  "main": "main.js",
+  "main": "worker-test-main.cjs",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -14,8 +14,8 @@
     "check": "node ../scripts/build-scenarios.mjs --check"
   },
   "build": {
-    "appId": "local.aimtrainer.offline",
-    "productName": "openVaim",
+    "appId": "local.vraypor.entrylab",
+    "productName": "openVaim Entry Lab",
     "directories": {
       "output": "dist"
     },
@@ -63,17 +63,17 @@
       "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "openVaim.exe"
+      "artifactName": "EntryLab.exe"
     },
     "nsis": {
-      "artifactName": "openVaim-Setup.exe",
+      "artifactName": "EntryLab-Setup.exe",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "include": "build/installer.nsh",
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "openVaim",
+      "shortcutName": "openVaim Entry Lab",
       "deleteAppDataOnUninstall": false
     }
   },

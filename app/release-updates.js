@@ -4,11 +4,11 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
 
-const API = "https://api.github.com/repos/unkwsr/open-aim/releases/latest";
-const RELEASES = "https://github.com/unkwsr/open-aim/releases";
+const API = "https://api.github.com/repos/Vraypor/open-aim/releases/latest";
+const RELEASES = "https://github.com/Vraypor/open-aim/releases";
 const MAX_INSTALLER = 2 * 1024 * 1024 * 1024;
-const INSTALLER_NAMES = ["openVaim-Setup.exe", "AimTrainer-Setup.exe"];
-const APP_EXE_NAMES = ["openvaim.exe", "aimtrainer.exe"]; // either marks an existing install folder
+const INSTALLER_NAMES = ["EntryLab-Setup.exe"];
+const APP_EXE_NAMES = ["openvaim entry lab.exe"]; // either marks an existing install folder
 
 function version(value) {
   const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(value));
@@ -22,11 +22,9 @@ function newer(candidate, current) {
 }
 function parseRelease(data, current) {
   if (data.draft || data.prerelease || !newer(data.tag_name, current)) return null;
-  // openVaim rename (12 Nov 2026): new releases ship openVaim-Setup.exe; AimTrainer-Setup.exe is still accepted
-  // (1.3.0's updater only knows that name, so the first openVaim release uploads both).
   const uploaded = name => data.assets?.find(a => a.name === name && a.state === "uploaded");
-  const asset = uploaded(INSTALLER_NAMES[0]) || uploaded(INSTALLER_NAMES[1]);
-  const prefix = "https://github.com/unkwsr/open-aim/releases/download/";
+  const asset = uploaded(INSTALLER_NAMES[0]);
+  const prefix = "https://github.com/Vraypor/open-aim/releases/download/";
   if (!asset || !asset.browser_download_url?.startsWith(prefix) ||
       !Number.isSafeInteger(asset.size) || asset.size <= 0 || asset.size > MAX_INSTALLER ||
       !/^sha256:[a-f0-9]{64}$/i.test(asset.digest || "")) {
@@ -117,7 +115,7 @@ function createUpdater(options) {
     validateDirectory(state.directory);
     fs.mkdirSync(cache, { recursive: true });
     const directory = fs.mkdtempSync(path.join(cache, "installer-"));
-    const file = path.join(directory, "openVaim-Setup.exe");
+    const file = path.join(directory, "EntryLab-Setup.exe");
     controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(10 * 60 * 1000)]);
     update({ status: "downloading", progress: 0, error: "" });

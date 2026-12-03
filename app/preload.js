@@ -29,6 +29,7 @@ try {
 
 contextBridge.exposeInMainWorld("__aimDesktop", {
   // From release 1.3.0: in-app updater (release-updates.js) and VALORANT settings import (valorant-import-ipc.js).
+  preparePractice: (doc, mode, key, options) => ipcRenderer.invoke("aim:practice:prepare", doc, mode, key, options),
   updates: {
     state: () => ipcRenderer.invoke("aim:updates:state"),
     check: () => ipcRenderer.invoke("aim:updates:check"),

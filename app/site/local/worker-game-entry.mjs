@@ -32,7 +32,7 @@ function makeAudio(){
  for(const name of ['__aimLocalAudio','__aimMeleeAudio','__aimArcaneAudio'])Object.defineProperty(globalThis,name,{configurable:true,get:()=>nested(name),set(){}});
  const audio={
   $workerAudio:true,ensure(){audioNotify('audio','ensure',[]);return null;},
-  jettAudio:new Proxy({}, {get:(_t,method)=>(...args)=>{if(method==='warm')return hostRequest('jettAudio.warm',[],'audio');if(method==='observe'&&args[0]){const s=args[0];args[0]={tick:s.tick,player:s.player,jett:s.jett,neon:s.neon,chamber:s.chamber,waves:s.waves/*wave-hud-worker-v1: the wave counter (wave-hud.mjs) on the page*/};}audioNotify('audio','jettAudio.'+method,args);}}),
+  jettAudio:new Proxy({}, {get:(_t,method)=>(...args)=>{if(method==='warm')return hostRequest('jettAudio.warm',[],'audio');if(method==='observe'&&args[0]){const s=args[0];args[0]={tick:s.tick,player:s.player,jett:s.jett,neon:s.neon,chamber:s.chamber,hookah:s.hookah,waves:s.waves/*wave-hud-worker-v1: the wave counter (wave-hud.mjs) on the page*/};}audioNotify('audio','jettAudio.'+method,args);}}),
   flash:new Proxy({}, {get:(_t,method)=>(...args)=>audioNotify('audio','flash.'+method,args)}),
  };
  return new Proxy(audio,{get(target,method){if(method in target)return target[method];if(method==='then')return undefined;if(method==='weaponSounds')return null;return(...args)=>{if(/^warm/.test(method))return hostRequest(method,args,'audio');audioNotify('audio',method,args);return true;};}});
@@ -74,7 +74,28 @@ async function initialize(message){
  // compared in play. What the canvas actually got is reported as __aimWorkerLowLatency.
  instance=native.__workerCreateGame(dom.host,settings,callbacks,{buildAudio:()=>audio,buildViewport:(host,doc,options)=>{dom.arm();const built=core.f(host,doc,options);try{const gl=built.renderer?.getContext?.(),a=gl?.getContextAttributes?.();globalThis.__aimWorkerLowLatency={requested:options?.lowLatency===true,desynchronized:a?.desynchronized===true,antialias:a?.antialias===true};send({type:'callback',method:'onWorkerLowLatency',args:[globalThis.__aimWorkerLowLatency]});console.log('[worker] low latency',JSON.stringify(globalThis.__aimWorkerLowLatency))}catch{}viewport=attachMapInstanceVisibility(attachCorrodeRangeVisibility(attachMapSectionVisibility(built)));attachGpuFenceRecovery(viewport,{enabled:()=>globalThis.__aimWorkerScheduler?.paced===true&&settings.phase.current==='running'&&!document.hidden,frameMs:()=>globalThis.__aimWorkerScheduler.displayIntervalMs});return viewport}});
  instance.setOpening=value=>{opening=value??[]};
- globalThis.__aimRenderComplete=(at,running)=>{healthFrames++;frameTimes.push({at:performance.timeOrigin+at,running});dom.commitFX();flush();};
+ // Opt-in capture uses the first completed game render after a shot. Bound the GPU readbacks
+ // and round payload independently of fire rate. Never read the live framebuffer when disabled.
+ let pendingShot=null, previewCanvas, previewContext, shotFrameCount=0;
+ globalThis.__entryResetShotFrames=()=>{pendingShot=null;shotFrameCount=0;};
+ globalThis.__entryRequestShotFrame=row=>{
+   if (shotFrameCount<48 && localStorage.getItem('entry-shot-frames')==='on') pendingShot=row;
+ };
+ function captureShotFrame(){
+   const row=pendingShot;pendingShot=null;
+   if (!row || !message.canvas.width || !message.canvas.height) return;
+   try {
+     const width=320, height=Math.max(1,Math.min(320,Math.round(width*message.canvas.height/message.canvas.width)));
+     if (!previewCanvas || previewCanvas.height!==height){
+       previewCanvas=new OffscreenCanvas(width,height);
+       previewContext=previewCanvas.getContext('2d',{willReadFrequently:true});
+     }
+     previewContext.drawImage(message.canvas,0,0,width,height);
+     row.frame=previewContext.getImageData(0,0,width,height);
+     shotFrameCount++;
+   } catch {shotFrameCount=48;}
+ }
+ globalThis.__aimRenderComplete=(at,running)=>{if(pendingShot)captureShotFrame();healthFrames++;frameTimes.push({at:performance.timeOrigin+at,running});dom.commitFX();flush();};
  globalThis.__aimRenderStop=()=>send({type:'batch',refs:{},frames:[{at:Date.now(),running:false}]});
  globalThis.__aimShot=shot=>send({type:'shot',shot:wire(shot)});
  setInterval(()=>flush(),16);
@@ -135,6 +156,7 @@ function drainMouse(frameStamp,mode='frame'){
 }
 globalThis.__aimDrainMouse=drainMouse;
 addEventListener('message',({data:message})=>{
+ if(message.type==='entry-frame-cap'){globalThis.__entryBackgroundFps=[15,30,60].includes(message.cap)?message.cap:0;return;}
  if(message.type==='scheduler-pulse'){
   globalThis.__aimWorkerScheduler?.recoverPendingFrame();send({type:'scheduler-pulse-ack'});return;
  }

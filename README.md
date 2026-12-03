@@ -1,4 +1,4 @@
-<h1 align="center">openVaim</h1>
+<h1 align="center">openVaim Entry Lab</h1>
 
 <p align="center">
   Aim training on real VALORANT maps.<br>
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/unkwsr/open-aim/releases/latest/download/openVaim-Setup.exe"><b>Download for Windows</b></a>
+  <a href="#run-it-from-source"><b>Run Entry Lab on Windows</b></a>
   &nbsp;·&nbsp;
   <a href="#build-your-own-drills">Make a drill</a>
   &nbsp;·&nbsp;
@@ -22,9 +22,20 @@
 
 <br>
 
+## Entry Lab
+
+In the lobby, open **Scenarios**, then select **Hush | Bind B Hookah** to practice getting a second player through a Killjoy setup. The drill HUD shows the ability and retry controls. Hush abilities and defender timings in this scenario are authored approximations. Use a VALORANT custom game to check lineups and timings.
+
+- Open **Precision review** after a round to inspect head-size-relative error, the first gun-ready sighting, shot directions and overlapping head sightlines. Use holding mode when you intentionally leave room for a swing.
+- Open **Practice** in the lobby for bookmarks, fixed and varied encounter retries, weak angles and routines. First attempts and retries have separate records.
+- Open **Settings → Practice settings** to check imported values, tune reaction and accuracy independently, or limit lobby and background frame rates.
+- For a physical turn check or a rendering comparison, play **Ascent calibration and frame comparison**. The settings panel keeps recent frame-time comparisons.
+
+The fork uses its own profile and checks the Vraypor/open-aim release feed.
+
 ## Train where you play
 
-Walk real routes and clear the angles you'd check in a match. There are 104 drills on
+Walk real routes and clear the angles you'd check in a match. The upstream drills cover
 11 maps: Abyss, Ascent, Bind, Corrode, Haven, Icebox, Lotus, Pearl, Split, Summit and
 Sunset, plus the training range. Bots peek, flash, trade and shoot back.
 
@@ -158,14 +169,14 @@ enemy outlines. Crosshair changes apply immediately in a drill.
 
 - **Your frame rate.** Match display, Unlimited or a custom 30–1000 FPS cap, with an FPS counter.
 - **Fullscreen.** Starts fullscreen; F11 switches to a window and remembers your choice.
-- **Your data stays on your PC** in `%APPDATA%\AimTrainer`. Training works offline; only the Workshop needs internet.
+- **Your data stays on your PC** in `%APPDATA%\OpenVaimEntryLab`. Training works offline; only the Workshop needs internet.
 - **Backed up.** A backup is made at every start, and you can export to a folder whenever you like.
 
 <br>
 
 ## Get it
 
-1. Download and run **[openVaim-Setup.exe](https://github.com/unkwsr/open-aim/releases/latest/download/openVaim-Setup.exe)** and pick where to install it.
+1. Follow **[Run it from source](#run-it-from-source)** or launch a locally built Entry Lab executable.
 2. Import your VALORANT settings, or enter your sensitivity through **Sens tools**.
 3. Pick a drill, make your own in the Creator, or grab one from the Workshop.
 
@@ -175,7 +186,7 @@ start openVaim with `--port=8001` (or any port from 1024 to 65535), for example 
 to the end of the shortcut's **Target**. You can also set the `AIM_PORT` environment variable.
 Settings and training history are saved per port, so use the same port every time.
 The lobby's **Updates** button shows what's new when a release is available.
-Your settings and training data are kept when you update, including from AimTrainer 1.3.0.
+Packaged builds keep Entry Lab settings and training history under its dedicated profile.
 
 Read the full [1.4.0 changelog](CHANGELOG.md) for everything that's new.
 
@@ -187,7 +198,7 @@ You need [Node.js](https://nodejs.org) 20+ and the game files in `base/` and `ap
 (see [docs/game-files.md](docs/game-files.md)).
 
 ```bash
-git clone https://github.com/unkwsr/open-aim.git
+git clone https://github.com/Vraypor/open-aim.git
 cd open-aim/app
 npm install
 npm start

@@ -9,29 +9,22 @@ const path = require("path");
 const crypto = require("crypto");
 const backups = require("./backups");
 const studio = require("./studio-store");
+const practiceLaunch = require("./practice-launch.cjs");
 const communityFeed = require("./community-feed");
 
-// Test copy: when run from source (every Start Test Game launcher), keep player data and backups in
-// test-data/ and use port 8137, separate from the real game.
-// upgrade-safety-v1 (14 Nov 2026): an installed build never does this. It must use the same data
-// folder (%APPDATA%\AimTrainer) and port (8000) as 1.3.0, or players updating from 1.3.0 would open a
-// game with no settings, drills or history (their data would still be there, but unread).
+// Keep source runs local to the checkout and packaged runs in the fork profile.
 const TEST_ROOT = path.join(__dirname, "..");
 if (!app.isPackaged) {
-  process.env.AIM_PROFILE = path.join(TEST_ROOT, "test-data");
-  process.env.AIM_PORT = "8137";
+  if (!process.env.AIM_PROFILE) process.env.AIM_PROFILE = path.join(TEST_ROOT, "test-data");
+  if (!process.env.AIM_PORT) process.env.AIM_PORT = "8137";
 }
 
 // Testing only: AIM_PROFILE=<folder> keeps all player data and backups in that folder,
 // so test runs never touch the real save.
-if (process.env.AIM_PROFILE) {
-  app.setPath("appData", process.env.AIM_PROFILE);
-  app.setPath("userData", path.join(process.env.AIM_PROFILE, "AimTrainer"));
-} else {
-  // The program is called openVaim now, but players' settings, drills and sign-in stay in the
-  // AimTrainer folder they already have (Windows would otherwise give the new name an empty folder).
-  app.setPath("userData", path.join(app.getPath("appData"), "AimTrainer"));
-}
+process.env.AIM_PROFILE ||= path.join(app.getPath("appData"), "OpenVaimEntryLab");
+fs.mkdirSync(process.env.AIM_PROFILE, { recursive: true });
+app.setPath("appData", process.env.AIM_PROFILE);
+app.setPath("userData", path.join(process.env.AIM_PROFILE, "AimTrainer"));
 
 // The game is served on port 8000 (8137 in this test copy). If another program uses it,
 // start the app with --port=<number> (add it to the shortcut's Target) or set AIM_PORT.
@@ -190,6 +183,7 @@ const UI_SCRIPTS = [
   // test tool; installed builds leave it out.
   ...(app.isPackaged ? [] : [["DETAILED PERFORMANCE", "import('/local/performance-meter.mjs').catch(error => console.error('Performance meter:', error));"]]),
   ["VIDEO SETTINGS", VIDEO_SETTINGS_JS],
+  ["ENTRY LAB SETTINGS", fs.readFileSync(path.join(__dirname, "entry-settings.js"), "utf8")],
   ["LOBBY BAR", LOBBY_BAR_JS],
   ["COLLECTION", COLLECTION_JS],
   ["TARGET WORKSHOP", TARGET_WORKSHOP_JS],
@@ -471,9 +465,18 @@ const REMOVED_STYLES = new Set([
 
 // enemy-rank-v1: the enemy rank picked on each lobby drill card (enemy-rank.js), { shareCode: rank }.
 const enemyRank = require("./enemy-rank.js");
+const spotPools = require("./spot-pools.js");
+const spotChoices = spotPools.store(path.join(app.getPath("userData"), "spot-pools.json"));
+const challengeSettings = require("./challenge-settings.js");
+const challengeFile = path.join(app.getPath("userData"), "challenge-settings.json");
+let challenge = {};
+try { challenge = challengeSettings.validate(JSON.parse(fs.readFileSync(challengeFile, "utf8"))); } catch {}
+
 // creator-to-lobby-v1: lobby drills made from Creator drills get new agents, guns and crouching on every start.
 const drillShuffle = require("./drill-shuffle.js");
 const ENEMY_RANK_FILE = path.join(app.getPath("userData"), "enemy-ranks.json");
+// These drills depend on authored actor roles and fixed equipment.
+const fixedRules = new Set(["6aa70359381d7bab", "dd45f69b248b0d05"]);
 let enemyRanks = {};
 try { enemyRanks = JSON.parse(fs.readFileSync(ENEMY_RANK_FILE, "utf-8")) || {}; } catch {}
 function saveEnemyRanks() {
@@ -598,7 +601,9 @@ function readJsonBody(req, limit = 64 * 1024) {
 
 async function handle(req, res) {
   const lookupPost = req.method === "POST" && decode(new URL(req.url, ORIGIN).pathname) === COMMUNITY_LOOKUP;
-  if (req.method !== "GET" && req.method !== "HEAD" && !lookupPost) {
+  const challengePost = req.method === "POST" && new URL(req.url, ORIGIN).pathname === "/api/local/challenge";
+  const spotPost = req.method === "POST" && new URL(req.url, ORIGIN).pathname === "/api/local/spot-pool";
+  if (req.method !== "GET" && req.method !== "HEAD" && !lookupPost && !challengePost && !spotPost) {
     // Online features (scores, accounts) don't exist offline.
     res.writeHead(404).end();
     return;
@@ -683,7 +688,7 @@ async function handle(req, res) {
   // The training list also carries the player's Studio drills (studio-store.js), newest first,
   // and while you record a copycat's run, the recording scene.
   const rec = studio.recording();
-  const mine = [reviewPreview, rec, ...studio.all()].filter(Boolean);
+  const mine = [practiceLaunch.entry(), reviewPreview, rec, ...studio.all()].filter(Boolean);
   // Community pictures from the workshop service: a cover the moderator set
   // (/pw/covers/<code>-<version>[-s].jpg, the address the page builds from coverCode)
   // and a creator's Discord picture (/api/local/workshop/avatar/<code>).
@@ -768,6 +773,26 @@ async function handle(req, res) {
   }
   // enemy-rank-v1: lobby cards ask which drills can have an enemy rank (?codes=a,b,...) and save a pick
   // (?code=..&set=<rank>, only with the X-Aim-Local header so another page can't change it).
+  if (requested === "/api/local/challenge") {
+    if (req.method === "POST") {
+      if (req.headers["x-aim-local"] !== "1") { res.writeHead(403).end(); return; }
+      try {
+        const next = challengeSettings.validate(JSON.parse(url.searchParams.get("options")));
+        fs.writeFileSync(challengeFile + ".tmp", JSON.stringify(next));
+        fs.renameSync(challengeFile + ".tmp", challengeFile);
+        challenge = next;
+      } catch (err) { sendJson(req, res, {error: err.message}); return; }
+    }
+    sendJson(req, res, challenge);
+    return;
+  }
+  if (requested === "/api/local/spot-pool") {
+    if (!spotPost || req.headers["x-aim-local"] !== "1") { res.writeHead(403).end(); return; }
+    const code = url.searchParams.get("code") || "";
+    try { sendJson(req, res, spotChoices.set(code, trainingSet.scenes[code], url.searchParams.get("action"))); }
+    catch (err) { sendJson(req, res, {error:err.message}); }
+    return;
+  }
   if (requested === "/api/local/enemy-rank") {
     const local = (code) => {
       const own = mine.find((e) => e.item.shareCode === code);
@@ -779,6 +804,7 @@ async function handle(req, res) {
     };
     const set = url.searchParams.get("set"), code = url.searchParams.get("code") || "";
     if (set !== null) {
+      if (fixedRules.has(code)) { sendJson(req,res,{error:"This drill uses authored rules."}); return; }
       if (req.headers["x-aim-local"] !== "1" || !enemyRank.isRank(set) || !/^[a-z0-9-]{1,64}$/i.test(code)) { res.writeHead(400).end(); return; }
       let scene = local(code);
       if (RENAME_DIR && trainingSet.scenes[code] && scene && enemyRank.info(scene).eligible) {
@@ -808,10 +834,14 @@ async function handle(req, res) {
     for (const c of (url.searchParams.get("codes") || "").split(",").slice(0, 200)) {
       if (!/^[a-z0-9-]{1,64}$/i.test(c)) continue;
       const scene = local(c);
+      if (fixedRules.has(c)) {out[c] = {eligible:false};continue;}
       out[c] = scene ? enemyRank.info(scene, enemyRanks[c]) : { eligible: false };
       // new-drill-tag-v1: the drills exported from the Creator (they carry aimShuffle) get a NEW tag on their card.
       if (scene && scene.aimShuffle && trainingSet.scenes[c]) out[c].isNew = true;
-      if (trainingSet.scenes[c]) out[c].renamable = true;
+      if (trainingSet.scenes[c]) {
+        out[c].renamable = true;
+        out[c].spotPool = spotPools.describe(trainingSet.scenes[c], spotChoices.get(c));
+      }
       // heal-text-v1: the first rank that refills HP on a kill (enemy-rank.js rankRules), for the card text.
       if (scene && out[c].eligible) out[c].healFrom = enemyRank.healFrom(scene, (trainingSet.items.find((i) => i.shareCode === c) || mine.find((e) => e.item.shareCode === c)?.item || {}).type);
     }
@@ -821,7 +851,9 @@ async function handle(req, res) {
   if (requested.startsWith(SCENE_PREFIX)) {
     const code = requested.slice(SCENE_PREFIX.length);
     const own = mine.find((e) => e.item.shareCode === code);
+    if (own && own === practiceLaunch.entry()) { sendJson(req, res, {code:"00000", data:own.scene, local:true}); return; }
     const bundled = trainingSet.scenes[code];
+    if (bundled && !own && fixedRules.has(code)) { sendJson(req,res,{code:"00000",data:bundled,local:true}); return; }
     // The game's own scenes have the same 16-character codes and are files in this copy:
     // they are served from disk below, never asked of (or replaced by) the online service.
     const shipped = !own && !bundled && resolve(requested)[1];
@@ -829,14 +861,14 @@ async function handle(req, res) {
     let scene = own ? own.scene : bundled || online;
     if (bundled && drillNames[code]) scene = { ...scene, name: drillNames[code] }; // drill-names-v1
     if (scene) {
-      sendJson(req, res, { code: "00000", data: enemyRank.sceneWithRank(drillShuffle.shuffleScene(scene, Math.random, code),enemyRanks[code], enemyRank.isHoldSite(scene, (trainingSet.items.find((i) => i.shareCode === code) || own?.item || {}).type), !!own), msg: "", local: true });
+      sendJson(req, res, { code: "00000", data: challengeSettings.tune(enemyRank.sceneWithRank(drillShuffle.shuffleScene(bundled && !own ? spotPools.apply(scene, spotChoices.get(code)) : scene, Math.random, code),enemyRanks[code], enemyRank.isHoldSite(scene, (trainingSet.items.find((i) => i.shareCode === code) || own?.item || {}).type), !!own), online ? {} : challenge), msg: "", local: true });
       return;
     }
     // enemy-rank-v1: a shipped scene file with a picked rank is sent with the rank applied.
     if (shipped) { // rank-rules-v1: the rank's rules apply to the game's own drills too, picked or not
       try {
         const j = JSON.parse(fs.readFileSync(shipped, "utf-8"));
-        if (j && j.data) { sendJson(req, res, { ...j, data: enemyRank.sceneWithRank(j.data, enemyRanks[code]) }); return; }
+        if (j && j.data) { sendJson(req, res, { ...j, data: challengeSettings.tune(enemyRank.sceneWithRank(j.data, enemyRanks[code]), challenge) }); return; }
       } catch {}
     }
   }
@@ -1077,6 +1109,11 @@ require("./valorant-import-ipc").register(() => mainWindow, on => {
   fs.writeFileSync(SHELL_FILE, JSON.stringify(shellSettings, null, 2));
 });
 studio.register(ipcMain);
+ipcMain.handle("aim:practice:prepare", (event, doc, mode, key, options) => {
+  if (!mainWindow || event.sender !== mainWindow.webContents || event.senderFrame !== event.sender.mainFrame ||
+      new URL(event.senderFrame.url).origin !== ORIGIN) throw Error("Practice requires the local game window.");
+  return practiceLaunch.prepare(doc, mode, key, options);
+});
 ipcMain.handle("aim:workshop:login", async () => {
   const health = await workshopRequest("/v1/health");
   if (health.mode !== "auth-gated") {

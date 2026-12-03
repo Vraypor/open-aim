@@ -4391,3 +4391,5 @@ export{__aimPhxAt,__aimPhxBounce};
 export{__aimKyoFlight};
 
 export{__aimSightRay};
+
+export {xS as intersectPrecisionPart};

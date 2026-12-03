@@ -21,3 +21,7 @@ Desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Local Electron player profiles and diagnostic captures
+/test-data/
+/previews/worker-test/

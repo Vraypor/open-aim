@@ -1,0 +1,30 @@
+.ep-dialog {
+  width:min(700px,92vw); max-height:80vh; overflow:auto; box-sizing:border-box; padding:24px;
+  color:#ebedf4; background:#141822; border:1px solid #394052; border-radius:8px;
+  font:14px/1.45 system-ui,sans-serif; box-shadow:0 20px 80px #0009;
+}
+.ep-dialog::backdrop {background:#080a10bf}
+.ep-dialog h2 {font-size:24px;margin:0;margin-right:auto}
+.ep-dialog h3 {font-size:16px;margin:0 0 8px}
+.ep-dialog p {color:#c6ccda}
+.ep-dialog p:empty {display:none}
+.ep-dialog nav,.ep-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep-dialog nav {margin:18px 0;border-bottom:1px solid #343c4b;padding-bottom:12px}
+.ep-dialog section {padding:16px 0;border-top:1px solid #343c4b}
+.ep-dialog section:first-child {border-top:0}
+.ep-dialog .ep-row {margin:8px 0}
+.ep-dialog :is(button,select,input:not([type=checkbox])), .ep-result-open {
+  border:1px solid #45516a;border-radius:4px;padding:6px 10px;background:#202737;color:#eef0f6;
+  font:inherit;max-width:100%;min-width:0;
+}
+.ep-dialog select {text-overflow:ellipsis}
+.ep-dialog label {display:flex;align-items:center;gap:4px}
+.ep-dialog button,.ep-result-open {cursor:pointer}
+.ep-dialog button:hover,.ep-dialog button:focus-visible,.ep-dialog [aria-current=true],.ep-result-open:hover {border-color:#ff6378;color:white;}
+.ep-dialog [role=status] {color:#ffd59a}
+.ep-dialog li {padding-left:2px}
+.ep-dialog li span {margin-right:auto}
+.ep-dialog article > select {width:100%;margin:0 0 12px}
+.ep-dialog button:disabled {opacity:.6}
+.ep-detail table {width:100%;border-collapse:collapse;font-size:12px}
+.ep-detail :is(th,td) {text-align:left;border-bottom:1px solid #343c4b;padding:5px}

@@ -52,11 +52,12 @@
  window.__aimFrameMeter={enabled:()=>enabled,setEnabled,mode:()=>enabled?mode:'off',setMode};
  window.__aimRenderComplete=(at,running)=>{
   const next=!!running&&visible&&document.body.classList.contains('al-training-active');
+  window.__entryCalibrationFrame?.(at,next);
   window.__aimFrameLog?.(at,next);
   if(next!==active){active=next;metrics.reset();paint();}
   if(enabled&&active)metrics.frame(at);
  };
- window.__aimRenderStop=()=>{active=false;metrics.reset();paint();};
+ window.__aimRenderStop=()=>{window.__entryCalibrationFrame?.(0,false);active=false;metrics.reset();paint();};
  document.addEventListener('visibilitychange',()=>{visible=!document.hidden;active=false;metrics.reset();paint()});
  const reposition=()=>{followMap();position()};
  addEventListener('resize',reposition);addEventListener('fullscreenchange',reposition);

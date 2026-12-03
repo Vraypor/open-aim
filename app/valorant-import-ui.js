@@ -133,9 +133,13 @@
           }
         }
         if (result.profiles.length) pending[converter.keys.crosshair] = result.profiles[Number(preview.querySelector("[data-profile]").value)].code;
-        localStorage.setItem(UNDO, JSON.stringify({ values: before, vsync: oldVsync }));
+        localStorage.setItem(UNDO, JSON.stringify({ values: before, vsync: oldVsync, previousReport: localStorage.getItem("entry-last-import") }));
         for (const [key, value] of Object.entries(pending)) localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
         if (typeof vsync === "boolean") await api.setVsync(vsync);
+        localStorage.setItem("entry-last-import", JSON.stringify({
+          imported: [...result.changes.map(c => c.label), ...(result.profiles.length ? ["Crosshair"] : [])],
+          warnings: result.warnings, skipped: result.unhandled
+        }));
         location.reload();
       } catch (e) {
         restore(before); if (previousUndo === null) localStorage.removeItem(UNDO); else localStorage.setItem(UNDO, previousUndo);
@@ -150,7 +154,10 @@
         if (!saved?.values || !storageKeys.every(k => saved.values[k] === null || typeof saved.values[k] === "string")) throw new Error("No valid import backup found.");
         await window.__aimDesktop.backups.create();
         if (typeof saved.vsync === "boolean") await api.setVsync(saved.vsync);
-        restore(saved.values); localStorage.removeItem(UNDO); location.reload();
+        restore(saved.values);
+        if (saved.previousReport) localStorage.setItem("entry-last-import", saved.previousReport);
+        else localStorage.removeItem("entry-last-import");
+        localStorage.removeItem(UNDO); location.reload();
       } catch (e) { message("Could not undo import: " + e.message, true); busy = false; undoButton.disabled = false; }
     };
     document.body.appendChild(shade); shade.querySelector(".es-tool-x").focus();

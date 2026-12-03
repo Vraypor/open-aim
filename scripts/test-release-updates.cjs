@@ -7,15 +7,15 @@ const crypto = require('node:crypto');
 const { createUpdater, parseRelease, newer, installerArguments } = require('../app/release-updates');
 const payload = Buffer.from('a test installer, never executed');
 function release(tag = 'v1.2.0') {
-  return { tag_name: tag, draft: false, prerelease: false, assets: [{ name: 'AimTrainer-Setup.exe', state: 'uploaded', size: payload.length,
+  return { tag_name: tag, draft: false, prerelease: false, assets: [{ name: 'EntryLab-Setup.exe', state: 'uploaded', size: payload.length,
     digest: 'sha256:' + crypto.createHash('sha256').update(payload).digest('hex'),
-    browser_download_url: 'https://github.com/unkwsr/open-aim/releases/download/' + tag + '/AimTrainer-Setup.exe' }] };
+    browser_download_url: 'https://github.com/Vraypor/open-aim/releases/download/' + tag + '/EntryLab-Setup.exe' }] };
 }
 function fixture(t, overrides = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aim-update-test-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const target = path.join(root, 'Aim Trainer installed'); fs.mkdirSync(target);
-  fs.writeFileSync(path.join(target, 'AimTrainer.exe'), 'old app');
+  fs.writeFileSync(path.join(target, 'openVaim Entry Lab.exe'), 'old app');
   const data = path.join(root, 'profile'); fs.mkdirSync(data);
   fs.writeFileSync(path.join(data, 'settings.json'), 'keep these settings');
   const calls = []; let launched;
@@ -133,20 +133,13 @@ test('a locked failed download does not leave the UI stuck or start the installe
   const state = await f.updater.install();
   assert.equal(state.status, 'available'); assert.match(state.error, /verification failed/); assert(!f.launched);
 });
-// openVaim rename (14 Nov 2026): either installer name is accepted, openVaim-Setup.exe preferred;
-// a folder with openVaim.exe or AimTrainer.exe counts as an existing install.
-test('openVaim installer and install folder names', t => {
-  const named = (names, tag = 'v1.4.0') => {
-    const r = release(tag); const base = r.assets[0];
-    r.assets = names.map(name => ({ ...base, name, browser_download_url: base.browser_download_url.replace('AimTrainer-Setup.exe', name) }));
-    return r;
-  };
-  assert.match(parseRelease(named(['openVaim-Setup.exe']), '1.3.0').url, /openVaim-Setup\.exe$/);
-  assert.match(parseRelease(named(['AimTrainer-Setup.exe']), '1.3.0').url, /AimTrainer-Setup\.exe$/);
-  assert.match(parseRelease(named(['AimTrainer-Setup.exe', 'openVaim-Setup.exe']), '1.3.0').url, /openVaim-Setup\.exe$/);
-  assert.throws(() => parseRelease(named(['Other-Setup.exe']), '1.3.0'), /no verified Windows installer/);
-  assert.equal(parseRelease(named(['openVaim-Setup.exe'], 'v1.3.0'), '1.4.0'), null, 'an older release is never offered');
-  const f = fixture(t);
-  fs.rmSync(path.join(f.target, 'AimTrainer.exe')); fs.writeFileSync(path.join(f.target, 'openVaim.exe'), 'new app');
-  assert.equal(f.updater.selectDirectory(f.target).directory, f.target);
+
+test('only the fork installer and fork release origin are accepted', () => {
+  const r = release('v2.0.0');
+  const asset = r.assets[0];
+  asset.name = 'openVaim-Setup.exe';
+  assert.throws(() => parseRelease(r, '1.0.0'));
+  asset.name = 'EntryLab-Setup.exe';
+  asset.browser_download_url = asset.browser_download_url.replace('Vraypor', 'unkwsr');
+  assert.throws(() => parseRelease(r, '1.0.0'));
 });

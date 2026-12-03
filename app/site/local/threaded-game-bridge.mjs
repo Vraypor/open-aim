@@ -90,7 +90,7 @@ export function createThreadedGame(host,settings,callbacks,options,runtimeURL){
   async prepareScenario(report=()=>{},signal,resume=false){await started;refreshPreferences();syncInputs();const key=id+1;const promise=request(resume?'prepareResume':'prepareScenario',[],{signalId:key});const item=pending.get(key);if(item)item.report=report;const abort=()=>send({type:'abort',id:key});signal?.addEventListener('abort',abort,{once:true});try{if(signal?.aborted){abort();throw new DOMException('Preparation cancelled','AbortError')}await promise;if(!resume)prepared=true;}finally{signal?.removeEventListener('abort',abort)}},
   prepareResume(report,signal){return engine.prepareScenario(report,signal,true)},
   consumePreparedScene(){const result=prepared;prepared=false;return result},
-  loadScene(doc){lastScene=doc;prepared=false;refreshPreferences();notify('loadScene',[doc,openingLoadout()])},
+  loadScene(doc){window.dispatchEvent(new CustomEvent('entry-calibration-scene',{detail:doc?.meta?.id === 'entry-lab-calibration-v1'}));lastScene=doc;prepared=false;refreshPreferences();notify('loadScene',[doc,openingLoadout()])},
   start:()=>begin('start'),restart:()=>begin('restart'),buy:weapon=>request('buy',[weapon]),
   finishReplay(){const result=replay;replay=null;return result},
  };
@@ -104,6 +104,15 @@ export function createThreadedGame(host,settings,callbacks,options,runtimeURL){
  for(const type of ['keydown','keyup','mousedown','mouseup','wheel','contextmenu'])on(document,type,e=>{if(editable(e.target))return;if(e.target===canvas&&(type==='wheel'||type==='contextmenu'))e.preventDefault();send({type:'event',event:type,target:e.target===canvas?'canvas':'document',data:{key:e.key,code:e.code,button:e.button,buttons:e.buttons,deltaY:e.deltaY,repeat:e.repeat,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,altKey:e.altKey,metaKey:e.metaKey}});},{passive:false});
  const pointerType='onpointerrawupdate'in window?'pointerrawupdate':'mousemove';on(document,pointerType,e=>{if(document.pointerLockElement===canvas){const now=performance.now();if(mouseRing){const w=Atomics.load(mouseRing.idx,0);if(w-Atomics.load(mouseRing.idx,1)<mouseRing.N){const o=(w%mouseRing.N)*4;mouseRing.slot[o]=e.movementX;mouseRing.slot[o+1]=e.movementY;mouseRing.slot[o+2]=performance.timeOrigin+e.timeStamp;mouseRing.slot[o+3]=performance.timeOrigin+now;Atomics.store(mouseRing.idx,0,w+1);return;}}/* mouse-timing-log-v1: how long the event waited on the page before it was forwarded, and when it was sent (epoch ms) */send({type:'event',event:pointerType,data:{movementX:e.movementX,movementY:e.movementY,pointerType:'mouse',aimPageDelayMs:now-e.timeStamp,aimSentAt:performance.timeOrigin+now}})}},{passive:true});
  on(document,'pointerlockchange',()=>send({type:'event',event:'pointerlockchange',data:{locked:document.pointerLockElement===canvas}}));
+ const sendFrameCap=()=>{
+  let cap=0;
+  if(document.hidden || !document.hasFocus()) {
+   try { cap=JSON.parse(localStorage.getItem('entry-frame-limits') || '{}').background || 0; } catch {}
+  }
+  send({type:'entry-frame-cap',cap});
+ };
+ on(window,'entry-frame-cap',sendFrameCap);
+ sendFrameCap();
  on(document,'visibilitychange',()=>send({type:'event',event:'visibilitychange',data:{visible:!document.hidden}}));
  for(const type of ['focus','blur'])on(window,type,()=>send({type:'event',event:type,target:'window'}));
  const observer=new ResizeObserver(()=>send({type:'resize',size:size()}));observer.observe(host);

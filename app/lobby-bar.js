@@ -248,6 +248,12 @@
 
     // The agent (Jett / Neon) is picked in game now: press N in a round (agent-picker.js).
 
+    const practiceButton = document.createElement("button");
+    practiceButton.type = "button";
+    practiceButton.className = "es-bar-btn";
+    practiceButton.textContent = "Practice";
+    practiceButton.addEventListener("click", () => import("/local/practice-panel.mjs").then(m => m.openPractice()));
+    bar.appendChild(practiceButton);
     // Panels from player-tools.js.
     for (const [label, title, icon, toolMethod] of [
       ["Sens tools", "Sensitivity tools: eDPI, cm/360 and converter from other games", SENS_ICON, "openSens"],
