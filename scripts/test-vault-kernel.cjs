@@ -118,7 +118,7 @@ async function main(){
       const f=(-Math.sin(p.yaw)*dx-Math.cos(p.yaw)*dz)/(d||1),s=(Math.cos(p.yaw)*dx-Math.sin(p.yaw)*dz)/(d||1);
       run.step({...input,forward:d>.3?f:0,strafe:d>.3?s:0});
       if(i%100===0)trail.push([i,Math.round(p.position.x),Math.round(p.position.y),Math.round(p.position.z),Math.round(d)]);
-      landed=run.snapshot().hookah.cue.startsWith('Landing reached');
+      landed=run.snapshot().hookah.cue==='Hold the defender angle.';
     }
     if(!landed)throw Error('Generator route '+JSON.stringify(trail));
     const saved=run.saveState(),p=saved.player;
@@ -126,7 +126,7 @@ async function main(){
     p.pitch=Math.atan2(entry.defender.y-p.position.y,Math.hypot(p.position.x-entry.defender.x,p.position.z-entry.defender.z));
     run.restoreState(saved);
     for(let i=0;i<1000&&!run.snapshot().hookah.result;i++)run.step(input);
-    if(!run.snapshot().hookah.result?.success)throw Error('Generator trade '+JSON.stringify({view:run.snapshot().hookah,ally:run.snapshot().actors.find(a=>a.templateId==='trader').position}));
+    if(!run.snapshot().hookah.result?.success)throw Error('Generator trade '+JSON.stringify({view:run.snapshot().hookah}));
     return {results,events:events.length,top};
   }+')('+JSON.stringify(docs)+','+JSON.stringify(hazards)+','+JSON.stringify(ascent)+')');
   assert.deepEqual(results.results,agents);assert.equal(results.events,10);

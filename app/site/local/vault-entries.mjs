@@ -47,7 +47,30 @@ export async function openVaultEntries(opener) {
     dialog.remove();
     opener?.focus();
   }, {once: true});
-  dialog.append(header, status, filters, cards);
+  const bindings=element('details');
+  bindings.append(element('summary','Ability keybinds'));
+  const actions=['updraft','cloudburst','tailwind','bladestorm'];
+  for(const [i,slot] of actions.entries()){
+    const button=element('button');
+    const label=()=>{button.textContent=['Ability Q','Ability C','Signature','Ultimate'][i]+' · '+window.__vaultKeyLabel(slot);};
+    label();
+    button.onclick=()=>{
+      button.textContent='Press a key (Esc cancels)';
+      const onKey=e=>{
+        e.preventDefault();e.stopPropagation();
+        if(e.code!=='Escape'){
+          const binds=JSON.parse(localStorage.getItem('al-keybinds-v1')||'{}');
+          const action=window.__vaultAction(slot);
+          binds[action]=[e.code,binds[action]?.[1]??null];
+          localStorage.setItem('al-keybinds-v1',JSON.stringify(binds));
+        }
+        button.onblur=null;button.onkeydown=null;label();
+      };
+      button.onkeydown=onKey;button.onblur=()=>{button.onkeydown=null;label();};
+    };
+    bindings.append(button);
+  }
+  dialog.append(header, status, filters, bindings, cards);
   document.body.append(dialog);
   dialog.showModal();
   let routes;
@@ -76,7 +99,8 @@ export async function openVaultEntries(opener) {
   function restore(control,value) {
     if ([...control.options].some(option=>option.value===value)) control.value=value;
   }
-  restore(agent,saved.agent); restore(sentinel,saved.sentinel);
+  const preferred=localStorage.getItem('vault-agent') || localStorage.getItem('aim-agent') || 'jett';
+  restore(agent,[...agent.options].find(o=>o.value.toLowerCase()===preferred.toLowerCase())?.value || 'Jett'); restore(sentinel,saved.sentinel);
   let launching = false;
   async function launch(route) {
     if (launching) return;
@@ -87,6 +111,7 @@ export async function openVaultEntries(opener) {
       const query = new URLSearchParams({id: route.id, sentinel: sentinel.value});
       const {code} = await json('/api/local/vault-code?' + query, request.signal);
       if (!/^[a-f0-9]{16}$/i.test(code)) throw Error('Invalid drill code.');
+      localStorage.setItem('vault-agent',agent.value);
       sessionStorage.setItem('review-play', code);
       location.assign('/aim');
     } catch (error) {
@@ -113,7 +138,7 @@ export async function openVaultEntries(opener) {
     }
     detail('Approach in trainer', route.approach);
     detail('Utility', route.instruction);
-    if (sentinel.value==='Cypher') detail('In this rep','Clear the marked wire so your follower can cross.');
+    if (sentinel.value==='Cypher') detail('In this rep','Clear the marked wire before crossing.');
     if (sentinel.value==='Killjoy') detail('In this rep','Time the crossing around a Nanoswarm on the landing.');
 
     detail('Fidelity', route.fidelity);

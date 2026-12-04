@@ -24,7 +24,7 @@
 
 ## Entry Lab
 
-**Vault entries** in the lobby opens the duelist route catalog. Choose an agent, map, site, and defending sentinel. Each combination offers three routes. The card shows the original instruction, replay check, and available tutorial references. During play, the HUD lists the abilities modeled for that agent. Reach the marked landing and cover the follower's crossing. After feedback, Q retries the same setup and X finishes the drill.
+**Vault entries** in the lobby opens the duelist route catalog. Choose an agent, map, site, and defending sentinel. Each combination offers three routes. The card shows the original instruction, replay check, and available tutorial references. During play, the HUD lists the abilities modeled for that agent. Use the route utility, reach the marked landing and hold the defender angle. Ability keybinds are editable in Vault entries. N switches to another duelist on the same site and route slot. After feedback, Q retries the same setup and X finishes the drill.
 
 The 756 route briefs use 84 site routes plus 55 tutorial-specific placement overrides. Eleven maps use bundled geometry. Breeze and Fracture use schematic arenas. The fidelity note on each card identifies its practice setting. Sentinel exercises model a wire or swarm encounter. The linked setup videos show the full defensive layouts.
 

@@ -56,8 +56,8 @@ function createCatalog(sites, locations) {
       environment:{...(mapId?{map:mapId}:{}),skyColor:"#253443",fogNear:14,fogFar:100,fogEnabled:false,ambientIntensity:2,keyLightIntensity:3},
       blocks:path.blocks || [],
       playerSpawn:{position:start,yaw:Math.atan2(start.x-landing.x,start.z-landing.z)},
-      spawners:[spawn("guard",defender),spawn("trader",start)],
-      actors:[actor("guard",sentinel==="None"?"Site defender":sentinel,sentinel==="None"?"jett":sentinel.toLowerCase(),"#ed846c"),actor("trader","Follower","sage","#70e8cb")],
+      spawners:[spawn("guard",defender)],
+      actors:[actor("guard",sentinel==="None"?"Site defender":sentinel,sentinel==="None"?"jett":sentinel.toLowerCase(),"#ed846c")],
       rules:{duration:180,scoring:"clicking",weapon:"vandal",playerMovable:true,fireMode:"hold",moment:{parSeconds:18}}
     };
     const text=JSON.stringify(doc);

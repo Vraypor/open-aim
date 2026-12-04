@@ -37,7 +37,7 @@ export function createVaultRound(meta) {
       speed:0, direction:0, steer:false, shield:false, marker:null, probe:null, probeTime:0,
       pending:null, landed:false, damage:0, risk:0, trade:0, crossed:0, track:[{...start}],
       traceIndex:0, cleared:false, swarm:0, swarmSpent:false, orb:false, result:null, submit:false,
-      cue:sentinel==='Cypher'?'Press F to clear the nearby magenta wire anchor. Reach the cyan ring and cover your follower.':'Reach the cyan ring, then face the guard while your follower crosses.'};
+      cue:sentinel==='Cypher'?'Press F to clear the nearby magenta wire anchor. Reach the cyan ring and secure the angle.':'Reach the cyan ring, then face the guard to secure the angle.'};
   }
   reset(1);
   function finish(success,reason) {
@@ -60,7 +60,7 @@ export function createVaultRound(meta) {
     const now=state.time, ability=kits[agent][key];
     if(!ability)return;
     if(ability==='Refract / recall' && state.marker && !state.used.recall){
-      moveTo(p,state.marker); state.used.recall=true; state.cue='Returned to beacon. Regroup with your follower.';return;
+      moveTo(p,state.marker); state.used.recall=true; state.cue='Returned to beacon. Reacquire the angle.';return;
     }
     if(ability==='Gatecrash / teleport' && state.probe){
       if(now-state.probeTime<.35){state.cue='Let the tether travel before teleporting.';return;}
@@ -68,12 +68,12 @@ export function createVaultRound(meta) {
       state.cue='Gatecrash arrival. Turn onto the guard.';return;
     }
     if(ability==='High Gear / slide' && state.used[key] && now<state.move && state.steer){
-      burst(p,.53,13);state.cue='Sliding. Reacquire the trade angle.';return;
+      state.castId++;state.effect="Slide";burst(p,.53,13);state.cue='Sliding. Reacquire the trade angle.';return;
     }
     if(state.used[key])return;
     if(ability==='Dismiss'&&!state.orb){state.cue='Dismiss requires a soul orb. Eliminate the guard first.';return;}
     if(ability==='Gatecrash / teleport' && !sim.moveVaultProbe)return;
-    state.used[key]=true;
+    state.used[key]=true;state.castId=(state.castId||0)+1;state.effect=ability;
     let effective=true;
     state.cue=ability+' active.';
     switch(ability){
@@ -82,7 +82,7 @@ export function createVaultRound(meta) {
       case 'Lightspeed': burst(p,.54,14,lift(p,Math.max(2,Math.sin(p.pitch)*10)));break;
       case 'Blast Pack': burst(p,.56,10,lift(p,7));break;
       case 'Updraft': p.verticalVelocity=lift(p,8);p.grounded=false;break;
-      case 'High Gear / slide': burst(p,2.2,8,0,true);state.cue='Steer with your view. Press E again to slide.';break;
+      case 'High Gear / slide': burst(p,2.2,8,0,true);state.cue='Steer with your view. Use alternate fire while sprinting to slide.';break;
       case 'Double Tap': state.shield=true;break;
       case 'Contingency': case 'Blaze': case 'Fast Lane': screen(3.5);break;
       case 'Cloudburst': state.smoke={...landing};screen(3);break;
@@ -130,7 +130,8 @@ export function createVaultRound(meta) {
       const now=state.time;
       if(edges.flash)cast(sim,p,0);
       if(edges.pull)cast(sim,p,1);
-      if(edges.flow)cast(sim,p,2);
+      if(edges.flow && !(agent==='Neon' && state.used[2]))cast(sim,p,2);
+      if(edges.vaultSlide && agent==='Neon' && input.forward>0 && state.steer && state.used[2] && now<state.move)cast(sim,p,2);
       if(edges.finish)cast(sim,p,3);
       if(state.probe && now-state.probeTime<3)sim.moveVaultProbe(state.probe);
       if(state.pending&&now>=state.pending.at){
@@ -143,7 +144,7 @@ export function createVaultRound(meta) {
       if(state.returnAt && now>=state.returnAt){moveTo(p,state.marker);state.returnAt=0;state.cue='Run It Back returned you to the marker.';}
       if(edges.hold && sentinel==='Cypher' && !state.cleared){
         if(flat(p.position,device)<1.6 || flat(p.position,device)<12 && looking(p,eye(device),40) && !sim.sightBlocked(eye(p.position),eye(device))){
-          state.cleared=true;state.cue='Wire anchor cleared. The follower can cross.';
+          state.cleared=true;state.cue='Wire anchor cleared. The crossing is open.';
         }else state.cue='Face the magenta wire marker from a visible position and press F.';
       }
       const forced=now<state.move && (!state.steer || input.forward>0);
@@ -158,8 +159,8 @@ export function createVaultRound(meta) {
       const now=state.time, pos=p.position;
       if(now>=55){finish(false,'Time expired before the landing and trade were secured.');return;}
       const guard=actors.find(a=>a.templateId==='guard'), follower=actors.find(a=>a.templateId==='trader');
-      if(!guard||!follower)return;
-      if(!follower.alive){finish(false,'Your follower fell during the crossing.');return;}
+      if(!guard)return;
+      if(follower && !follower.alive){finish(false,'Your follower fell during the crossing.');return;}
       if(!guard.alive && !state.guardDown){state.guardDown=true;state.orb=true;}
       if(guard.alive && state.blind>now && state.pulled && agent==='Hush' && !state.shifted){
         const next=mix(guard.position,landing,.14);
@@ -185,6 +186,14 @@ export function createVaultRound(meta) {
         if(state.shield){state.shield=false;state.damage=0;state.cue='Shield absorbed contact.';}
         else if(state.returnAt){moveTo(p,state.marker);state.returnAt=0;state.damage=0;state.cue='Run It Back absorbed the hit.';return;}
         else {finish(false,caught?'The live wire stopped your crossing.':hazard?'You stayed in the active swarm.':'The guard caught you without cover.');return;}
+      }
+      if(!follower){
+        state.landed=onSite;
+        const ready=onSite && covered && state.effective && !hazard && (sentinel!=='Cypher'||state.cleared);
+        state.trade=ready?state.trade+dt:0;
+        if(onSite)state.cue=!state.effective?goal:'Hold the defender angle.';
+        if(state.trade>.65)finish(true,'Reached the landing and secured the defender angle.');
+        return;
       }
       // Record the entry line. The follower walks it with its own terrain collision.
       if(!state.landed && gap(pos,state.track.at(-1))>.22)state.track.push({...pos});
@@ -213,7 +222,7 @@ export function createVaultRound(meta) {
       if((state.traceIndex>=state.track.length && state.trade>.65) || (allyInSupport && state.trade>1.5))finish(true,'Reached the marked landing and covered the follower through the crossing.');
     },
     snapshot(){
-      return {vault:true,title:agent+' · '+config.title,instruction:config.instruction,
+      return {vault:true,agent,mapSite:config.mapSite,slot,sentinel,castId:state.castId||0,effect:state.effect,title:agent+' · '+config.title,instruction:config.instruction,
         distance:Math.round(state.distance??length),controls:kits[agent].map((a,i)=>a?['Q','C','E','X'][i]+' '+a:'').filter(Boolean).join(' · '),
         sentinel,landing,device,marker:state.probe?.position??state.marker,cue:state.cue,
         progress:Math.round(100*state.traceIndex/state.track.length),wire:sentinel==='Cypher'&&!state.cleared,

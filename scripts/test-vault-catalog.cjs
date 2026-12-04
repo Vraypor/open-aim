@@ -36,8 +36,8 @@ test("all 2268 choices resolve to stable scenes with native actor spawns and a d
     assert.equal(v.shareCode,code);
     assert.deepEqual([v.agent,v.title,v.slot,v.sentinel],[route.agent,route.title,route.slot,sentinel]);
     assert.deepEqual(doc.playerSpawn.position,v.start);
-    assert.deepEqual(doc.spawners.map(a=>a.actorTemplateId),["guard","trader"]);
-    assert.deepEqual(doc.spawners.map(a=>a.position),[v.defender,v.start]);
+    assert.deepEqual(doc.spawners.map(a=>a.actorTemplateId),["guard"]);
+    assert.deepEqual(doc.spawners.map(a=>a.position),[v.defender]);
     for(const point of [v.start,v.landing,v.defender]) assert.ok(["x","y","z"].every(k=>Number.isFinite(point[k])));
     assert.ok(Math.hypot(v.start.x-v.landing.x,v.start.z-v.landing.z)>1);
     if(!item.mapId)assert.ok(doc.blocks.length>0);
