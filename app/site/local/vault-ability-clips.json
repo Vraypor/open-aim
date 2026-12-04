@@ -1,0 +1,205 @@
+{
+  "Jett": [
+    {
+      "ability": "Updraft",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/4cbc968f05713579aae9464c5a16dc3f6863f943.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Tailwind",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/ec6b3cf1f8ac09d597b0193de1d7bb81335b40e4.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Cloudburst",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/3353597819f0c032d56ff947d9762368b4ee6c6b.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Blade Storm",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/667770571300e065b332617e5c8f2e009ed88928.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Neon": [
+    {
+      "ability": "Relay Bolt",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/db28dddd3cf49297ca4c10c1898e4d3702af9d6f.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "High Gear",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/a1c82c1a3aa3676bbff05dae9af8fdd8f2f25fb7.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Fast Lane",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c1ba9d2ec4c567f6b27ddeab512ed245d5706e6b.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Overdrive",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/917de7be4f9bad96b54f47a4de6f91c323a57a6a.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Hush": [
+    {
+      "ability": "Telekinesis",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/fe5363fe41091f60ce8f78fe9873a2992f635c44.webm?accountingTag=VAL",
+      "slot": "Passive"
+    },
+    {
+      "ability": "Flashbulb",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/ea594f0a6015912c13e07cbc55b67536b1cb5d02.webm?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Flow",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/914938a69fd0dc541a992320b7ec9fb42c3e6cb1.webm?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Displacement",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/b9f1abc7835600123d0a05b44d6fd17afc546e37.webm?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Suspension",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data_live/23b351a3a4129af940518027d2e7c20e54e57736.webm?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Iso": [
+    {
+      "ability": "Undercut",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/17503f71b58f654d583a66e29dab75460677576f.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Double Tap",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/11ad2731215ec978c89fdb675aaf3b591c3c3c55.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Contingency",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/5e331c774ffde4e8e0c45a8844b0237b7d75ba3b.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Kill Contract",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/6fbd2b0e16ac3bda095094770ce6b1d403fc3832.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Phoenix": [
+    {
+      "ability": "Curveball",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c62125b1b5637b7b0e0881348502f7e8b8e93572.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Hot Hands",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/b702ed368fd050e7cb77adf26bc55bb63c5936fb.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Blaze",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/8c5b0e23be0814583ad4601b4297d04dbaff79f7.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Run It Back",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/aa122a33b1ef0320174991b8ddee4e82dbc2b937.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Raze": [
+    {
+      "ability": "Blast Pack",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/82028c5e9ae38b59660dbf9f57f341f1c20c5480.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Paint Shells",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/d75fd65435a84906bb3e8ad0b97c505e7359697b.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Boom Bot",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/c824fe8e08a4f36be2273aa456819d2c2b6cd6b0.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Showstopper",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/7281a34566f12d202dee3d43e0fa0bf0b4271d60.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Reyna": [
+    {
+      "ability": "Devour",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/327ccef09ef3c84a92320593c5db1bcb4b37e1e7.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Dismiss",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/6a7db5a37dd8e6e6671699ff30ad297cf1f2eeda.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Leer",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/01030fba2df618b91c6185bb076f54e8c6c40415.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Empress",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/d777e81e035db1430b1fbf664a432163deed5afb.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Waylay": [
+    {
+      "ability": "Saturate",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news/705b3917c26e9e97c5343d57875cd3404537190b.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Lightspeed",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news/e06f520d0e844b3c136623c2568137ac47bc54ff.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Refract",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news/189ff46acf7dd27b245631af9a6c51ef95013bb7.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Convergent Paths",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news/b04a789382009e666cca021889586c6bc00bbaf5.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ],
+  "Yoru": [
+    {
+      "ability": "Blindside",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/295ab26ef6097d28da0bef9c9b4c6185a80071c8.mp4?accountingTag=VAL",
+      "slot": "Q"
+    },
+    {
+      "ability": "Gatecrash",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/be352287c5704d82d1acbff5ecdee5187755d235.mp4?accountingTag=VAL",
+      "slot": "E"
+    },
+    {
+      "ability": "Fakeout",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/ef008c8e848a054f88e88f173c03279a45a1c796.mp4?accountingTag=VAL",
+      "slot": "C"
+    },
+    {
+      "ability": "Dimensional Drift",
+      "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/game_data/9ca7fac6ec9514fa06b9785aad2ead0c3fba0eec.mp4?accountingTag=VAL",
+      "slot": "X"
+    }
+  ]
+}

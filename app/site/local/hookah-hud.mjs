@@ -1,13 +1,14 @@
-import {drawDashRays} from './dash-screen-rays.mjs';
+import {createVaultCastPresentation} from './vault-cast-presentation.mjs';
 import { HOOKAH_CODE } from './hookah-round.mjs';
 
-export function createHookahHud() {
-  let castId=0;
+export function createHookahHud(audio) {
+  const fx=createVaultCastPresentation(audio);
+  let castId=0, scope, spent;
   let root, cue, status, keys, lastResult, signature;
-  function hide(){root?.remove();signature=null;}
+  function hide(){root?.remove();signature=null;fx.clear();}
   return {
     update(view) {
-      if(!view){hide();return;}
+      if(!view){hide();scope=null;castId=0;lastResult=null;spent=null;return;}
       if(!root?.isConnected){
         const host=[...document.querySelectorAll('.al-hud')].find(e=>e.getClientRects().length);
         if(!host)return;
@@ -30,27 +31,27 @@ export function createHookahHud() {
         root.dataset.site=view.mapSite;
         root.dataset.slot=view.slot;
         root.dataset.sentinel=view.sentinel;
-        if(view.castId && view.castId!==castId){
-          const sound={Tailwind:'jett/dash',Updraft:'jett/updraft',Cloudburst:'jett/smoke-throw','High Gear / slide':'neon/sprint-1',Slide:'neon/slide-whoosh-1'}[view.effect];
-          if(sound){const audio=new Audio('/aim-audio/'+sound+'.wav');audio.volume=.32;audio.play().catch(()=>{});}
-          if(['Tailwind','Flow','Lightspeed','Slide'].includes(view.effect)){
-            const layer=document.createElement('canvas');
-            layer.width=800;layer.height=450;
-            Object.assign(layer.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});
-            root.parentElement.append(layer);
-            const ctx=layer.getContext('2d'),start=performance.now();
-            function paint(now){
-              const age=(now-start)/1000;
-              if(!ctx||age>=.45||!root.isConnected){layer.remove();return;}
-              ctx.clearRect(0,0,800,450);drawDashRays(ctx,800,450,.5,age,'N');requestAnimationFrame(paint);
-            }
-            requestAnimationFrame(paint);
+        const round=[view.title,view.slot,view.sentinel,view.rep].join('|');
+        if(scope!==round||(view.castId||0)<castId){castId=0;scope=round;fx.clear();}
+        fx.warm(view.agent);
+        fx.selfFlash(root.parentElement,view.selfFlashed);
+        fx.overdrive(view.overdrive);
+        const show=event=>{
+          if(event.id<=castId)return;
+          castId=event.id;
+          if(event.phase!=='native' && !event.nativeEffect && view.agent!=='Jett' && !['High Gear / slide','Slide'].includes(event.effect)){
+            fx.show(root.parentElement,view.agent,event.effect,event.phase??event.effectPhase);
           }
-          cue.animate([{opacity:.4},{opacity:1}],{duration:200});
-        }
-        castId=view.castId;
+        };
+        if(view.casts?.length)for(const event of view.casts)show(event);
+        else if(view.castId)show({id:view.castId,effect:view.effect,phase:view.effectPhase,nativeEffect:view.nativeEffect});
+      }else{
+        const current=[view.flash,view.pull,view.flow];
+        if(spent)for(let i=0;i<3;i++)if(spent[i]&&!current[i])fx.show(root.parentElement,'Hush',['Flashbulb','Displacement','Flow'][i]);
+        spent=current;
       }
-      const sig=[view.distance,view.title,view.wire,view.shield,view.orb,view.screen,view.cue,view.progress,view.garden,view.flash,view.pull,view.flow,view.hazard,result?.rep].join('|');
+      fx.checkAudio();
+      const sig=[view.distance,view.title,view.wire,view.shield,view.orb,view.screen,view.cue,view.progress,view.garden,view.flash,view.pull,view.flow,view.hazard,view.overdrive?.charge,view.overdrive?.fuel,result?.rep].join('|');
       if(signature===sig)return;signature=sig;
       if(view.vault){
         root.setAttribute('aria-label','Entry checkpoint');
@@ -59,18 +60,19 @@ export function createHookahHud() {
         keys.textContent=result?'Q Retry same setup · X Finish':[
           'Modeled controls: '+view.controls,view.wire?'F Clear wire':view.hazard?'Swarm active':null,
           view.shield?'Shield ready':null,view.screen?'Screen active':null,view.orb?'Soul orb ready':null,
+          view.overdrive?.active?'Overdrive '+view.overdrive.charge+'/40 · '+view.overdrive.fuel+'%':null,
           'Landing '+view.distance+' m'
         ].filter(Boolean).join('  |  ');
         root.style.borderColor=result&&!result.success||view.hazard?'#ff8e7e':'#62d6bb';
         const bind=window.__vaultKeyLabel;
-        if(bind){const labels={Q:'updraft',C:'cloudburst',E:'tailwind',X:'bladestorm'};const format=text=>text.replace(/\b[QCEX]\b/g,k=>bind(labels[k]));keys.textContent=format(keys.textContent);status.textContent=format(status.textContent);}
+        if(bind){const labels={Q:'updraft',C:'cloudburst',E:'tailwind',X:'bladestorm'};const format=text=>text.replace(/\b[QCEX]\b/g,k=>bind(labels[k],view.agent));keys.textContent=format(keys.textContent);status.textContent=format(status.textContent);}
         return;
       }
       root.setAttribute('aria-label','Bind B Hookah checkpoint');
       cue.textContent=result?(result.success?'100 / 100 · Entry secured':'0 / 100 · Crossing failed'):
         'Hush · Bind B / Hookah';
       status.textContent=result?result.reason+' '+view.reveal:view.cue;
-      const abilities=[view.flash&&'Q Flashbulb',view.pull&&'C Displacement',view.flow&&'E Flow'].filter(Boolean);
+      const abilities=[view.flash&&'Q Flashbulb',view.flow&&'C Flow',view.pull&&'E Displacement'].filter(Boolean);
       keys.textContent=result?'Q Retry checkpoint · E Vary timing · X Finish':
         [abilities.join(' · '),'F Hold Window',view.garden?'Long has Garden':'',view.hazard?'Swarm active':'','Follower '+view.progress+'%'].filter(Boolean).join('  |  ');
       root.style.borderColor=result&&!result.success||view.hazard?'#ff8e7e':'#62d6bb';

@@ -75,7 +75,8 @@ function createCatalog(sites, locations) {
       const code=variants.get(id)?.get(sentinel);
       if (!code) return null;
       selected=sceneFor(code).item;
-      return {code,name:selected.name};
+      const {route}=codes.get(code);
+      return {code,name:selected.name,agent:route.agent,mapSite:route.map+" "+route.site,slot:route.slot,sentinel};
     }};
 }
 module.exports = {createCatalog};

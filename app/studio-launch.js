@@ -40,6 +40,12 @@
     try { review = sessionStorage.getItem("review-play"); sessionStorage.removeItem("review-play"); } catch {}
     if (review && !/^[a-f0-9]{16}$/i.test(review)) review = null;
     const code = record || params.get("studio-play") || review;
+    let pending;
+    try {
+      pending=JSON.parse(sessionStorage.getItem('vault-launch') || 'null');
+    } catch {}
+    sessionStorage.removeItem('vault-launch');
+    window.__activeVaultEntry=pending?.code===code?pending:null;
     if (!code) return;
     creatorLaunch = !review || !!record || !!params.get("studio-play");
     enteredSession = false;
@@ -80,6 +86,8 @@
     try { back = sessionStorage.getItem(KEY); } catch {}
     // A round (and its start screen and results) is shown in .al-aimlab-root over the lobby.
     const inSession = !!document.querySelector(".al-aimlab-root");
+    if(window.__activeVaultEntry && inSession)enteredSession=true;
+    if(window.__activeVaultEntry && enteredSession && inLobby)window.__activeVaultEntry=null;
     if (creatorLaunch && inSession) enteredSession = true;
     const inLobby = !!document.querySelector(".hall-topnav") && !inSession && !document.pointerLockElement;
     // Do not return during initial loading, or because a stale return code was

@@ -1363,12 +1363,13 @@ ipcMain.handle("aim:workshop:preview", async (_event, code) => {
 app.whenReady().then(async () => {
   backups.onStartup();
   Menu.setApplicationMenu(null);
+  const abilityClips = new Set(Object.values(JSON.parse(fs.readFileSync(path.join(MODS, "local/vault-ability-clips.json"), "utf8"))).flat().map(clip=>clip.url));
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
     let protocol = "";
     try {
       protocol = new URL(details.url).protocol;
     } catch {}
-    const allowed = ALWAYS_ALLOWED.has(protocol) || isLocal(details.url);
+    const allowed = ALWAYS_ALLOWED.has(protocol) || isLocal(details.url) || (details.resourceType === "media" && abilityClips.has(details.url));
     if (!allowed) console.log(`BLOCKED: ${details.url.slice(0, 120)}`);
     callback({ cancel: !allowed });
   });

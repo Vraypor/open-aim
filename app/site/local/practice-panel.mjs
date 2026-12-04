@@ -72,6 +72,7 @@ async function catalogItems() {
 async function activateVault(code) {
   const response=await fetch('/api/local/vault-code?'+new URLSearchParams({code}));
   if(!response.ok) throw Error('This vault route is unavailable.');
+  window.__aimChooseVaultEntry(await response.json());
 }
 function navigate(code) {
   sessionStorage.setItem('review-play',code);

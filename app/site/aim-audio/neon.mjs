@@ -1,3 +1,4 @@
+import {sceneAgent} from '../local/scene-agent.mjs';
 // Neon (Sprinter) first-person sounds, driven by the sim snapshot's `neon` state (mods/local/neon-kit.mjs).
 // Samples: aim-audio/neon/*.wav from previews/neon/import-neon-audio.py (event-linked FModel media).
 // Wwise mixing is not supplied: variant choice, levels and fades below are trainer approximations.
@@ -23,7 +24,7 @@ export function warmNeonAudio(context) {
   })).then(entries => value.buffers = Object.fromEntries(entries)).catch(e => { value.pending = null; throw e; });
   return value.pending;
 }
-const picked = () => { try { return globalThis.localStorage?.getItem('aim-agent') === 'neon'; } catch { return false; } };
+const picked = () => { try { return sceneAgent() === 'neon'; } catch { return false; } };
 
 export function createNeonAudio({ ensure, settings }) {
   const voices = new Set(), loops = new Map(), last = {}, played = {};

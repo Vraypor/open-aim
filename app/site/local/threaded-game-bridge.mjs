@@ -1,3 +1,4 @@
+import {setSceneAgent} from './scene-agent.mjs';
 // Map culling (Settings > Video): saved as 'aim-map-culling-v1', on unless set to 'off'.
 const __aimWantCulling=()=>{try{return localStorage.getItem('aim-map-culling-v1')!=='off'}catch{return true}};
 // Method: 'ranges' (default) uses the range method where the map and graphics card support it (Corrode, Haven),
@@ -90,7 +91,7 @@ export function createThreadedGame(host,settings,callbacks,options,runtimeURL){
   async prepareScenario(report=()=>{},signal,resume=false){await started;refreshPreferences();syncInputs();const key=id+1;const promise=request(resume?'prepareResume':'prepareScenario',[],{signalId:key});const item=pending.get(key);if(item)item.report=report;const abort=()=>send({type:'abort',id:key});signal?.addEventListener('abort',abort,{once:true});try{if(signal?.aborted){abort();throw new DOMException('Preparation cancelled','AbortError')}await promise;if(!resume)prepared=true;}finally{signal?.removeEventListener('abort',abort)}},
   prepareResume(report,signal){return engine.prepareScenario(report,signal,true)},
   consumePreparedScene(){const result=prepared;prepared=false;return result},
-  loadScene(doc){window.dispatchEvent(new CustomEvent('entry-calibration-scene',{detail:doc?.meta?.id === 'entry-lab-calibration-v1'}));lastScene=doc;prepared=false;refreshPreferences();notify('loadScene',[doc,openingLoadout()])},
+  loadScene(doc){setSceneAgent(doc?.meta?.vaultEntry?.agent);window.dispatchEvent(new CustomEvent('entry-calibration-scene',{detail:doc?.meta?.id === 'entry-lab-calibration-v1'}));lastScene=doc;prepared=false;refreshPreferences();notify('loadScene',[doc,openingLoadout()])},
   start:()=>begin('start'),restart:()=>begin('restart'),buy:weapon=>request('buy',[weapon]),
   finishReplay(){const result=replay;replay=null;return result},
  };

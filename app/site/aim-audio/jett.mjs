@@ -35,7 +35,7 @@ export function createJettAudio({ensure,settings}){
  function loop(name,key,offset,point,player){let voice=loops.get(key);if(!voice)voice=play(name,{loopKey:key,offset,point,player,level:.18});voice?.update(point,player);}
  const hide=()=>{if(document.hidden)clear(false);};
  if(typeof document!=='undefined')document.addEventListener('visibilitychange',hide);
- const neon=createNeonAudio({ensure,settings}),neonHud=createNeonHud(),chamberHud=createChamberHud(),waveHud=createWaveHud(),hookahHud=createHookahHud();
+ const neon=createNeonAudio({ensure,settings}),neonHud=createNeonHud(),chamberHud=createChamberHud(),waveHud=createWaveHud(),hookahHud=createHookahHud({ensure,settings});
  return{
   warm(){neon.warm().catch(e=>console.warn('Neon audio:',e));if(disposed||!enabled())return Promise.resolve();const a=ensure();return a?warmJettAudio(a.context):Promise.resolve();},
   phase(phase){neon.phase(phase);if(phase!=='running')neonHud.hide(),chamberHud.hide(),waveHud.hide(),hookahHud.hide();if(phase!=='running'||!enabled())clear(false);},

@@ -1,7 +1,9 @@
+import {createVaultWorld} from './vault-cast-world.mjs';
 import {Group, Mesh, MeshBasicMaterial, RingGeometry, OctahedronGeometry, DoubleSide} from '/studio/vendor/three.module.js';
 
 export function createHookahMarkers(scene) {
   const group=new Group();
+  const casts=createVaultWorld(group);
   function mesh(geometry,color) {
     const material=new MeshBasicMaterial({color,side:DoubleSide,transparent:true,opacity:.85,depthWrite:false});
     const marker=new Mesh(geometry,material);
@@ -30,7 +32,8 @@ export function createHookahMarkers(scene) {
       const h=snapshot.hookah;
       point(landing,h.landing,.15);
       point(anchor,h.wire&&h.device,1.35);
-      point(beacon,h.marker,.35);
+      point(beacon,h.utilityWorld?.length?null:h.marker,.35);
+      casts.update(h,snapshot);
       mark(ally,snapshot.actors.find(a=>a.templateId==='trader'),2.22);
       mark(flash,h.blinded&&snapshot.actors.find(a=>a.templateId===(h.vault?'guard':'killjoy')),2.18);
       swarm.visible=h.hazard;
@@ -40,7 +43,7 @@ export function createHookahMarkers(scene) {
       }
     },
     dispose(){
-      scene.remove(group);
+      casts.dispose();scene.remove(group);
       for(const child of group.children){child.geometry.dispose();child.material.dispose();}
     }
   };

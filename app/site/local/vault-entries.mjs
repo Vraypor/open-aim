@@ -1,3 +1,4 @@
+import {abilityDemos} from './vault-ability-demos.mjs';
 function element(tag, text) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -43,24 +44,27 @@ export async function openVaultEntries(opener) {
   status.setAttribute('role', 'status');
   const request = new AbortController();
   dialog.addEventListener('close', () => {
-    request.abort();
+    request.abort();demos?.stop();
     dialog.remove();
     opener?.focus();
   }, {once: true});
+  let clips={},demos;
   const bindings=element('details');
   bindings.append(element('summary','Ability keybinds'));
   const actions=['updraft','cloudburst','tailwind','bladestorm'];
+  const labels=[];
+  let editingAgent='Jett';
   for(const [i,slot] of actions.entries()){
     const button=element('button');
-    const label=()=>{button.textContent=['Ability Q','Ability C','Signature','Ultimate'][i]+' � '+window.__vaultKeyLabel(slot);};
-    label();
+    const label=()=>{button.textContent=(clips[editingAgent]?.find(c=>c.slot===['Q','C','E','X'][i])?.ability || ['Ability Q','Ability C','Signature','Ultimate'][i])+' · '+window.__vaultKeyLabel(slot,editingAgent);};
+    labels.push(label);label();
     button.onclick=()=>{
       button.textContent='Press a key (Esc cancels)';
       const onKey=e=>{
         e.preventDefault();e.stopPropagation();
         if(e.code!=='Escape'){
           const binds=JSON.parse(localStorage.getItem('al-keybinds-v1')||'{}');
-          const action=window.__vaultAction(slot);
+          const action=window.__vaultAction(slot,editingAgent);
           binds[action]=[e.code,binds[action]?.[1]??null];
           localStorage.setItem('al-keybinds-v1',JSON.stringify(binds));
         }
@@ -75,7 +79,8 @@ export async function openVaultEntries(opener) {
   dialog.showModal();
   let routes;
   try {
-    ({routes} = await json('/api/local/vault-entries', request.signal));
+    const [catalog,references]=await Promise.all([json('/api/local/vault-entries',request.signal),json('/local/vault-ability-clips.json',request.signal)]);
+    routes=catalog.routes;clips=references;demos=abilityDemos(clips);cards.before(demos.element);
     if (!Array.isArray(routes) || !routes.length) throw Error('The catalog has no routes.');
   } catch (error) {
     status.textContent = 'Could not load vault entries. ' + error.message;
@@ -109,9 +114,11 @@ export async function openVaultEntries(opener) {
     status.textContent = 'Opening ' + route.title + '…';
     try {
       const query = new URLSearchParams({id: route.id, sentinel: sentinel.value});
-      const {code} = await json('/api/local/vault-code?' + query, request.signal);
+      const entry = await json('/api/local/vault-code?' + query, request.signal);
+      const {code}=entry;
+      if(entry.agent!==route.agent || entry.slot!==route.slot)throw Error('Route selection changed.');
       if (!/^[a-f0-9]{16}$/i.test(code)) throw Error('Invalid drill code.');
-      localStorage.setItem('vault-agent',agent.value);
+      window.__aimChooseVaultEntry(entry);
       sessionStorage.setItem('review-play', code);
       location.assign('/aim');
     } catch (error) {
@@ -153,13 +160,14 @@ export async function openVaultEntries(opener) {
     source(sentinel.value + ' setup ↗', route[sentinel.value.toLowerCase() + 'Source']);
     if (!sources.childElementCount) sources.textContent = 'No linked source for this route.';
     notes.append(sources);
-    const play = element('button', 'Start drill');
+    const play = element('button', 'Start as '+route.agent);
     play.setAttribute('aria-label', 'Start ' + route.title);
     play.onclick = () => launch(route);
     article.append(evidence, heading, details, notes, play);
     return article;
   }
   function refresh() {
+    editingAgent=agent.value;demos.update(agent.value);labels.forEach(label=>label());
     const byAgent = routes.filter(route => route.agent === agent.value);
     choices(map, byAgent.map(route => route.map));
     const byMap = byAgent.filter(route => route.map === map.value);
@@ -169,6 +177,7 @@ export async function openVaultEntries(opener) {
     status.textContent = '';
   }
   filters.addEventListener('change', ()=>{
+    localStorage.setItem('vault-agent',agent.value);
     refresh();
     sessionStorage.setItem('vault-entry-filters',JSON.stringify({agent:agent.value,map:map.value,site:site.value,sentinel:sentinel.value}));
   });

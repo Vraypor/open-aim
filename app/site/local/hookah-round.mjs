@@ -58,13 +58,13 @@ export function createHookahRound(seed) {
           state.blindUntil=now+3.3;state.cue='Flashbulb blinded Killjoy. Cross before she recovers.';
         } else state.cue='Flashbulb missed the defender. Rebuild cover or call Long.';
       }
-      if(edges.pull&&!state.spent.pull){
+      if(edges.flow&&!state.spent.pull){
         state.spent.pull=true;
         if(aimed(player,eye(landing),33)||aimed(player,target,18)){
           state.pulled=true;state.displacedUntil=now+2.5;state.route='displacement';state.cue='Killjoy pulled out of the pocket. Watch for her swarm.';
         } else state.cue='Displacement missed the landing pocket.';
       }
-      if(edges.flow&&!state.spent.flow){
+      if(edges.pull&&!state.spent.flow){
         state.spent.flow=true;state.route='flow';state.flowUntil=now+.74;
         state.dx=-Math.sin(player.yaw);state.dz=-Math.cos(player.yaw);
         state.cue='Flow active. Land near cover and turn onto Killjoy.';
@@ -72,7 +72,7 @@ export function createHookahRound(seed) {
       const forced=now<state.flowUntil;
       if(forced){
         player.velocity={x:state.dx*12,y:state.dz*12};
-        input={...input,fire:false,jump:edges.flow===true||input.jump};
+        input={...input,fire:false,jump:edges.pull===true||input.jump};
       }
       return {input,forced};
     },

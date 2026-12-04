@@ -63,14 +63,26 @@
     return code ? KEY_NAMES[code] ?? code.replace(/^Key|^Digit|^Numpad/, "") : "unbound";
   }
 
-  window.__vaultAction=action=>{
-    const native=read();
+  window.__vaultAction=(action,agent)=>{
+    const native=(agent || read()).toLowerCase();
     if(native==='neon' && action==='tailwind')return 'highGear';
     if(native==='chamber' && action==='updraft')return 'headhunter';
     if(native==='chamber' && action==='bladestorm')return 'tourdeforce';
     return action;
   };
-  window.__vaultKeyLabel=action=>keyLabel(window.__vaultAction(action));
+  window.__vaultKeyLabel=(action,agent)=>keyLabel(window.__vaultAction(action,agent));
+  window.__aimChooseVaultEntry=entry=>{
+    if(!entry || !/^[a-f0-9]{16}$/.test(entry.code) || !entry.agent)throw Error('Invalid vault entry');
+    localStorage.setItem('vault-agent',entry.agent);
+    localStorage.setItem('aim-agent',entry.agent.toLowerCase()==='neon'?'neon':'jett');
+    sessionStorage.setItem('vault-launch',JSON.stringify(entry));
+  };
+  function routeInGame(){
+    const hud=document.querySelector('[data-vault-agent]');
+    if(hud)return hud.dataset;
+    const entry=window.__activeVaultEntry;
+    return entry && {vaultAgent:entry.agent,site:entry.mapSite,slot:entry.slot,sentinel:entry.sentinel};
+  }
   let root = null, focus = 0, toastTimer = 0;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
@@ -107,27 +119,29 @@
   const isOpen = () => !!root && !root.hidden;
   function open() {
     if (!root) build();
-    const route=document.querySelector('[data-vault-agent]');
+    const route=routeInGame();
     if(route){
-      root.replaceChildren();const panel=el('div','ap-panel'),list=el('div','ap-list');
+      root.dataset.vault='true';root.replaceChildren();const panel=el('div','ap-panel'),list=el('div','ap-list');
       panel.append(el('h2','','Vault agent'),list);
       for(const name of ['Hush','Iso','Jett','Neon','Phoenix','Raze','Reyna','Waylay','Yoru']){
-        const current=name===route.dataset.vaultAgent;
-        const b=el('button','ap-card'+(current?' is-on':''),name+(current?' · Playing':''));list.append(b);
+        const current=name===route.vaultAgent;
+        const b=el('button','ap-card'+(current?' is-on':''),name+(current?' · Playing':''));list.append(b);b.dataset.vaultPick=name;b.setAttribute("aria-pressed",String(current));
         b.onclick=async()=>{
           if(current){close();return;}
           if(list.inert)return;list.inert=true;
           try{
-            const id=(route.dataset.site+' '+name+' '+route.dataset.slot).toLowerCase().replaceAll(' ','-');
-            const res=await fetch('/api/local/vault-code?'+new URLSearchParams({id,sentinel:route.dataset.sentinel}));
-            const {code}=await res.json();if(!res.ok||!code)throw Error();
-            localStorage.setItem('vault-agent',name);sessionStorage.setItem('review-play',code);location.assign('/aim');
+            const id=(route.site+' '+name+' '+route.slot).toLowerCase().replaceAll(' ','-');
+            const res=await fetch('/api/local/vault-code?'+new URLSearchParams({id,sentinel:route.sentinel}));
+            if(!res.ok)throw Error();const entry=await res.json();
+            window.__aimChooseVaultEntry(entry);const code=entry.code;
+            sessionStorage.setItem('review-play',code);location.assign('/aim');
           }catch{list.inert=false;toast('Could not load that route');}
         };
       }
       const dismiss=el('button','ap-card','Close');dismiss.onclick=close;panel.append(dismiss);
       root.append(panel);root.hidden=false;document.exitPointerLock?.();return;
     }
+    delete root.dataset.vault;
     focus = Math.max(0, AGENTS.findIndex((a) => a.id === read()));
     render(); root.hidden = false;
   }
@@ -141,7 +155,9 @@
   function pick(id) {
     close();
     const agent = AGENTS.find((a) => a.id === id);
-    if (!agent || id === read()) return;
+    if (!agent) return;
+    localStorage.setItem("vault-agent",id==="chamber"?"Jett":agent.name);
+    if(id===read())return;
     try { localStorage.setItem("aim-agent", id); } catch {}
     // The threaded game keeps its own copy of localStorage; send it the new value before restarting.
     try { window.__aimRefreshWorkerPreferences?.(); } catch {}
@@ -164,7 +180,11 @@
       if (code === "KeyN" && !e.repeat && inGame()) { e.preventDefault(); e.stopImmediatePropagation(); open(); }
       return;
     }
-    if(document.querySelector('[data-vault-agent]')){
+    if(root.dataset.vault){
+      const cards=[...root.querySelectorAll('[data-vault-pick]')];
+      const index=cards.indexOf(document.activeElement);
+      if(/^(Digit|Numpad)[1-9]$/.test(code)){e.preventDefault();e.stopImmediatePropagation();cards[Number(code.slice(-1))-1]?.click();return;}
+      if(code.startsWith('Arrow')){e.preventDefault();e.stopImmediatePropagation();cards[(Math.max(index,0)+(code==='ArrowLeft'||code==='ArrowUp'?-1:1)+cards.length)%cards.length]?.focus();return;}
       if(code==='Escape'||code==='KeyN'){e.preventDefault();e.stopImmediatePropagation();close();}
       return;
     }
@@ -184,7 +204,7 @@
     if (["KeyN", "Digit1", "Digit2", "Digit3", "Numpad1", "Numpad2", "Numpad3"].includes(e.code) && (isOpen() || e.code === "KeyN") && !typing()) e.stopImmediatePropagation();
   }, true);
   // Leaving the round closes it.
-  document.addEventListener("pointerlockchange", () => { if (!document.pointerLockElement && isOpen() && !document.querySelector("[data-vault-agent]") && !document.querySelector('[class*="al-pause"]')) close(); });
+  document.addEventListener("pointerlockchange", () => { if (!document.pointerLockElement && isOpen() && !root?.dataset.vault && !document.querySelector('[class*="al-pause"]')) close(); });
 
   // Settings > Controls (lobby page and in-round settings): Jett / Neon / Chamber tabs above the agent
   // sections, so you pick an agent and see only its ability keys. The sections' heading and rows carry
